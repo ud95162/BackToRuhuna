@@ -1,0 +1,23 @@
+import { Hero } from "@/components/sections/Hero";
+import { StatsBand } from "@/components/sections/StatsBand";
+import { Campaigns } from "@/components/sections/Campaigns";
+import { WhyRuhuna } from "@/components/sections/WhyRuhuna";
+import { OurImpact } from "@/components/sections/OurImpact";
+import { Scholarships } from "@/components/sections/Scholarships";
+import { Community } from "@/components/sections/Community";
+import { JoinUs } from "@/components/sections/JoinUs";
+
+export default function HomePage() {
+  return (
+    <>
+      <Hero />
+      <StatsBand />
+      <Campaigns />
+      <WhyRuhuna />
+      <OurImpact />
+      <Scholarships />
+      <Community />
+      <JoinUs />
+    </>
+  );
+}
