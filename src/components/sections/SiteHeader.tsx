@@ -4,7 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { nav } from "@/lib/content";
-// import { Button } from "@/components/ui/Button";
+// CLIENT PREVIEW: swap StaticButton back to Button (href="/portal") to restore the links.
+import { StaticButton } from "@/components/ui/Button";
 import { LogoMark } from "@/components/ui/LogoMark";
 
 /**
@@ -52,7 +53,7 @@ export function SiteHeader() {
             : "h-[68px] bg-transparent lg:h-[88px]"
         }`}
       >
-        <div className="mx-auto flex h-full max-w-[1440px] items-center justify-between gap-8 px-5 sm:px-[clamp(16px,4vw,48px)]">
+        <div className="mx-auto flex h-full max-w-[1440px] items-center justify-between gap-4 px-5 xl:gap-8 sm:px-[clamp(16px,4vw,48px)]">
           <Link
             href="/"
             className="flex items-center gap-2.5 text-maroon-700 no-underline sm:gap-3"
@@ -80,7 +81,7 @@ export function SiteHeader() {
                 return (
                   <span
                     key={item.href}
-                    className="cursor-default rounded-md px-4 py-2 text-maroon-700"
+                    className="cursor-default whitespace-nowrap rounded-md px-3 py-2 xl:px-4 text-maroon-700"
                   >
                     {item.label}
                   </span>
@@ -91,7 +92,7 @@ export function SiteHeader() {
                   key={item.href}
                   href={item.href}
                   aria-current={active ? "page" : undefined}
-                  className={`rounded-md px-4 py-2 no-underline transition-colors ${
+                  className={`rounded-md px-3 py-2 xl:px-4 no-underline transition-colors ${
                     active
                       ? "bg-gold-500 text-maroon-900"
                       : "text-maroon-700 hover:bg-maroon-700/10 hover:text-maroon-800"
@@ -103,10 +104,9 @@ export function SiteHeader() {
             })}
           </nav>
 
-          {/* CLIENT PREVIEW: hidden until the page is approved. Uncomment to restore.
-          <Button href="/portal" tone="maroon" className="max-lg:hidden">
+          <StaticButton tone="maroon" className="shrink-0 whitespace-nowrap max-lg:hidden">
             Members Portal
-          </Button> */}
+          </StaticButton>
 
           <button
             type="button"
@@ -189,10 +189,9 @@ export function SiteHeader() {
               ),
             )}
           </nav>
-          {/* CLIENT PREVIEW: hidden until the page is approved. Uncomment to restore.
-          <Button href="/portal" tone="gold" block className="mt-auto" onClick={() => setOpen(false)}>
+          <StaticButton tone="gold" block className="mt-auto">
             Members Portal
-          </Button> */}
+          </StaticButton>
         </div>
       )}
     </>
