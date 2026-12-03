@@ -4,17 +4,26 @@ import { NewsletterForm } from "./NewsletterForm";
 
 const explore = [
   { label: "Home", href: "/" },
-  // CLIENT PREVIEW: hidden until the page is approved. Uncomment to restore.
-  // { label: "About Us", href: "/about" },
-  // { label: "Members", href: "/members" },
-  // { label: "Campaigns", href: "/campaigns" },
-  // { label: "Contact", href: "/contact" },
+  { label: "About Us", href: "/about" },
+  { label: "Members", href: "/members" },
+  { label: "Campaigns", href: "/campaigns" },
+  { label: "Contact", href: "/contact" },
 ];
-// CLIENT PREVIEW: hidden until the page is approved. Uncomment to restore.
-// const involved = [
-//   { label: "Support a Campaign", href: "/campaigns" },
-//   { label: "Members Portal", href: "/portal" },
-// ];
+const involved = [
+  { label: "Support a Campaign", href: "/campaigns" },
+  { label: "Members Portal", href: "/portal" },
+];
+
+// CLIENT PREVIEW: only Home links for now; the other items show as plain text.
+// Render every item through <Link> again to restore the links.
+function FooterLink({ label, href }: { label: string; href: string }) {
+  if (href !== "/") return <span className={`${linkCls} cursor-default hover:text-on-maroon-muted`}>{label}</span>;
+  return (
+    <Link href={href} className={linkCls}>
+      {label}
+    </Link>
+  );
+}
 
 // TODO: replace with the real social profile URLs.
 const social = [
@@ -58,20 +67,15 @@ export function SiteFooter() {
           <nav aria-label="Explore">
             <h3 className={headCls}>Explore</h3>
             {explore.map((l) => (
-              <Link key={l.label} href={l.href} className={linkCls}>
-                {l.label}
-              </Link>
+              <FooterLink key={l.label} {...l} />
             ))}
           </nav>
-          {/* CLIENT PREVIEW: hidden until the page is approved. Uncomment to restore.
           <nav aria-label="Get involved">
             <h3 className={headCls}>Get Involved</h3>
             {involved.map((l) => (
-              <Link key={l.label} href={l.href} className={linkCls}>
-                {l.label}
-              </Link>
+              <FooterLink key={l.label} {...l} />
             ))}
-          </nav> */}
+          </nav>
           <div className="col-span-2 lg:col-span-1">
             <h3 className={headCls}>Faculty of Science</h3>
             <p className="m-0">
