@@ -8,11 +8,10 @@
 
 export const nav = [
   { label: "Home", href: "/" },
-  // CLIENT PREVIEW: hidden until the page is approved. Uncomment to restore.
-  // { label: "About Us", href: "/about" },
-  // { label: "Members", href: "/members" },
-  // { label: "Campaigns", href: "/campaigns" },
-  // { label: "Contact", href: "/contact" },
+  { label: "About Us", href: "/about" },
+  { label: "Members", href: "/members" },
+  { label: "Campaigns", href: "/campaigns" },
+  { label: "Contact", href: "/contact" },
 ] as const;
 
 export type Stat = {
