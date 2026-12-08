@@ -38,22 +38,6 @@ export function Button({ href, tone = "maroon", arrow, block, className = "", ch
   );
 }
 
-/** CLIENT PREVIEW: looks like a Button but links nowhere and has no hover fill. */
-export function StaticButton({
-  tone = "maroon",
-  block,
-  className = "",
-  children,
-}: {
-  tone?: Tone;
-  block?: boolean;
-  className?: string;
-  children: ReactNode;
-}) {
-  const colour = tones[tone].split(" ").filter((c) => !c.startsWith("hover:")).join(" ");
-  return <span className={`${base} ${colour} cursor-default ${block ? "w-full" : ""} ${className}`}>{children}</span>;
-}
-
 export function TextLink({ href, children, className = "" }: { href: string; children: ReactNode; className?: string }) {
   return (
     <Link

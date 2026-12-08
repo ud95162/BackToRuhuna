@@ -17,7 +17,7 @@ export const demoEnabled =
   process.env.NODE_ENV !== "production" || process.env.ENABLE_DEMO_LOGIN === "true";
 
 /** Demo sign-in details (test values only, not a real account). */
-export const DEMO_CREDENTIALS = { email: "demo@backtoruhuna.test", password: "ruhuna-demo-2026" };
+export const DEMO_CREDENTIALS = { email: "tharindu@backtoruhuna.lk", password: "Tharindu&&2026" };
 const DEMO_TOKEN = "demo-session";
 
 function safeEqual(a: string, b: string) {
@@ -63,8 +63,8 @@ export type PortalData = {
 
 const DEMO_MEMBER: PortalData = {
   member: {
-    name: "Kasun Perera",
-    firstName: "Kasun",
+    name: "Tharindu Fernando",
+    firstName: "Tharindu",
     degree: "B.Sc. (Hons) in Zoology",
     batch: 2014,
     department: "Zoology",

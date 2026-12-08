@@ -1,3 +1,4 @@
+import { LaunchIntro } from "@/components/sections/LaunchIntro";
 import { Hero } from "@/components/sections/Hero";
 import { StatsBand } from "@/components/sections/StatsBand";
 import { Campaigns } from "@/components/sections/Campaigns";
@@ -10,6 +11,7 @@ import { JoinUs } from "@/components/sections/JoinUs";
 export default function HomePage() {
   return (
     <>
+      <LaunchIntro />
       <Hero />
       <StatsBand />
       <Campaigns />

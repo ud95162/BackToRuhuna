@@ -91,6 +91,86 @@
   transform: none;
 }
 
+/* Launch screen (see components/sections/LaunchIntro.tsx). The overlay also
+   hides itself in CSS, so the page is never stuck behind it if JavaScript fails. */
+.launch {
+  background: radial-gradient(ellipse at 50% 55%, #5a1020 0%, #2a070f 48%, #0d0205 100%);
+  animation: launch-out 800ms var(--ease-brand) 18800ms forwards;
+}
+.launch-keepsake {
+  animation: launch-keepsake 1400ms var(--ease-brand) both;
+  transform: rotate(var(--tilt));
+}
+.launch-light {
+  position: absolute;
+  top: 102%;
+  border-radius: 9999px;
+  background: #ffe9ad;
+  box-shadow: 0 0 14px 5px rgba(244, 201, 93, 0.55);
+  animation-name: launch-float;
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+}
+/* In a layer so that [animation-delay:…] utilities on the element can override. */
+@layer components {
+  .launch-pop { animation: launch-pop 900ms cubic-bezier(0.3, 1.5, 0.5, 1) both; }
+  .launch-word { animation: launch-word 1100ms var(--ease-brand) both; }
+}
+.launch-title {
+  display: inline-block;
+  background: linear-gradient(100deg, #b98a24 0%, #f7dc8f 25%, #fffdf4 40%, #f7dc8f 55%, #b98a24 80%, #f7dc8f 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 6px 22px rgba(0, 0, 0, 0.75));
+  animation: launch-shimmer 3s linear 2.4s infinite;
+}
+.launch-bar { transform-origin: left; animation: launch-bar 18800ms linear both; }
+/* Memory scenes: fade through one another while the photo drifts closer. */
+.launch-scene { isolation: isolate; animation: launch-scene 3100ms ease both; }
+.launch-photo { animation: launch-drift 3100ms linear both; }
+
+@keyframes launch-scene {
+  0% { opacity: 0; }
+  18% { opacity: 1; }
+  86% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes launch-drift {
+  from { transform: scale(1.02); }
+  to { transform: scale(1.12); }
+}
+@keyframes launch-keepsake {
+  from { opacity: 0; transform: translateY(60px) rotate(calc(var(--tilt) * 2.5)) scale(0.85); }
+  to { opacity: 1; transform: rotate(var(--tilt)); }
+}
+@keyframes launch-float {
+  0% { opacity: 0; transform: translate(0, 0); }
+  15% { opacity: 0.9; }
+  50% { transform: translate(18px, -52vh); }
+  100% { opacity: 0; transform: translate(-10px, -104vh); }
+}
+@keyframes launch-pop {
+  from { opacity: 0; transform: scale(0.3); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes launch-word {
+  from { opacity: 0; transform: translateY(20px); filter: blur(8px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+@keyframes launch-shimmer {
+  from { background-position: 100% 0; }
+  to { background-position: -120% 0; }
+}
+@keyframes launch-bar {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes launch-out {
+  to { opacity: 0; visibility: hidden; transform: scale(1.06); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation: none !important;
@@ -98,4 +178,5 @@
     scroll-behavior: auto !important;
   }
   .reveal { opacity: 1; transform: none; }
+  .launch { display: none; }
 }

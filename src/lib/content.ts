@@ -166,3 +166,35 @@ export const about = {
     { title: "Volunteering", text: "We are run by alumni who give their time freely." },
   ],
 };
+
+/**
+ * Launch screen shown over the home page before the content (see
+ * components/sections/LaunchIntro.tsx). Memories first, then the celebration.
+ * Set `enabled` to false after the event.
+ */
+export const launch = {
+  enabled: true,
+  badge: "Official Website Launch",
+  date: "Alumni Gathering · 12 December 2026",
+  // Your own music file in /public (one you may use), e.g. "/audio/launch.mp3".
+  // Empty plays the built-in original theme.
+  music: "",
+  // Swap in real alumni photos (with permission) when they arrive.
+  memories: [
+    { image: "/images/university-sign.jpg", line: "Remember where it all began?" },
+    { image: "/images/hillside-building.jpg", line: "The lecture halls. The friends." },
+    { image: "/images/coast-aerial-wide.jpg", line: "Those evenings by the sea." },
+    { image: "/images/science-gate.jpg", line: "It's time to come back." },
+  ],
+  // Photo cards that drift in around the welcome words.
+  keepsakes: [
+    { image: "/images/evening-birds.jpg", caption: "Campus evenings" },
+    { image: "/images/campus-across-water.jpg", caption: "By the water" },
+    { image: "/images/river-campus.jpg", caption: "Green days" },
+    { image: "/images/hillside-building.jpg", caption: "Faculty days" },
+  ],
+  eyebrow: "Faculty of Science · University of Ruhuna",
+  greeting: "Welcome to",
+  title: "Back to Ruhuna",
+  tagline: "Reconnect. Give Back. Grow Together.",
+};

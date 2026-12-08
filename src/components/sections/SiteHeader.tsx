@@ -4,8 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { nav } from "@/lib/content";
-// CLIENT PREVIEW: swap StaticButton back to Button (href="/portal") to restore the links.
-import { StaticButton } from "@/components/ui/Button";
+import { Button } from "@/components/ui/Button";
 import { LogoMark } from "@/components/ui/LogoMark";
 
 /**
@@ -35,9 +34,6 @@ export function SiteHeader() {
       document.body.style.overflow = "";
     };
   }, [open]);
-
-  // CLIENT PREVIEW: only the home page is linked while the client reviews it.
-  const previewLinked = (href: string) => href === "/";
 
   const isActive = (href: string) =>
     href === "/"
@@ -75,24 +71,12 @@ export function SiteHeader() {
           >
             {nav.map((item) => {
               const active = isActive(item.href);
-              // CLIENT PREVIEW: only Home links for now; the other items show as plain text.
-              // Remove this block to restore the links.
-              if (!previewLinked(item.href)) {
-                return (
-                  <span
-                    key={item.href}
-                    className="cursor-default whitespace-nowrap rounded-md px-3 py-2 xl:px-4 text-maroon-700"
-                  >
-                    {item.label}
-                  </span>
-                );
-              }
               return (
                 <Link
                   key={item.href}
                   href={item.href}
                   aria-current={active ? "page" : undefined}
-                  className={`rounded-md px-3 py-2 xl:px-4 no-underline transition-colors ${
+                  className={`whitespace-nowrap rounded-md px-3 py-2 xl:px-4 no-underline transition-colors ${
                     active
                       ? "bg-gold-500 text-maroon-900"
                       : "text-maroon-700 hover:bg-maroon-700/10 hover:text-maroon-800"
@@ -104,9 +88,9 @@ export function SiteHeader() {
             })}
           </nav>
 
-          <StaticButton tone="maroon" className="shrink-0 whitespace-nowrap max-lg:hidden">
+          <Button href="/portal" tone="maroon" className="shrink-0 whitespace-nowrap max-lg:hidden">
             Members Portal
-          </StaticButton>
+          </Button>
 
           <button
             type="button"
@@ -162,17 +146,8 @@ export function SiteHeader() {
             </button>
           </div>
           <nav aria-label="Main" className="mt-3 flex flex-col">
-            {nav.map((item) =>
-              // CLIENT PREVIEW: only Home links for now; the other items show as plain text.
-              !previewLinked(item.href) ? (
-                <span
-                  key={item.href}
-                  className="flex items-center justify-between border-b border-maroon-800 py-[18px] text-[26px] font-black uppercase leading-8 tracking-[-0.01em] text-white"
-                >
-                  {item.label}
-                </span>
-              ) : (
-                <Link
+            {nav.map((item) => (
+              <Link
                   key={item.href}
                   href={item.href}
                   onClick={() => setOpen(false)}
@@ -186,12 +161,11 @@ export function SiteHeader() {
                     →
                   </span>
                 </Link>
-              ),
-            )}
+            ))}
           </nav>
-          <StaticButton tone="gold" block className="mt-auto">
+          <Button href="/portal" tone="gold" block className="mt-auto" onClick={() => setOpen(false)}>
             Members Portal
-          </StaticButton>
+          </Button>
         </div>
       )}
     </>

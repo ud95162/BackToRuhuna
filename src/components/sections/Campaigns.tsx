@@ -1,6 +1,6 @@
 import { CampaignCard } from "@/components/sections/CampaignCard";
 import { getFeaturedCampaigns } from "@/lib/campaigns";
-// import { TextLink } from "@/components/ui/Button";
+import { TextLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
@@ -16,8 +16,7 @@ export async function Campaigns() {
             eyebrow="Campaigns"
             title="Make an Impact"
             lead="Together, we can create opportunities for the next generation of Ruhuna students."
-            // CLIENT PREVIEW: hidden until the page is approved. Uncomment to restore.
-            // action={<TextLink href="/campaigns">View all campaigns</TextLink>}
+            action={<TextLink href="/campaigns">View all campaigns</TextLink>}
           />
         </div>
         {/* Swipe rail on phones and tablets (next card peeks), three-column grid on desktop. */}
@@ -32,8 +31,7 @@ export async function Campaigns() {
         </Reveal>
         <div className="flex items-center justify-between px-5 pt-5 lg:hidden">
           <span className="text-[12px] text-ink-muted">Swipe to see more</span>
-          {/* CLIENT PREVIEW: hidden until the page is approved. Uncomment to restore.
-          <TextLink href="/campaigns">View all</TextLink> */}
+          <TextLink href="/campaigns">View all</TextLink>
         </div>
       </Container>
     </section>

@@ -27,8 +27,7 @@ export function JoinUs() {
           student, or support a campaign that matters to you.
         </p>
         <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:justify-center sm:gap-4">
-          {/* CLIENT PREVIEW: hidden until the page is approved. Uncomment to restore. Original href: "/campaigns" */}
-          <Button href="/#campaigns" tone="gold" arrow className="min-h-[52px]">
+          <Button href="/campaigns" tone="gold" arrow className="min-h-[52px]">
             Support a Campaign
           </Button>
         </div>

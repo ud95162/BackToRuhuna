@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { community, testimonial } from "@/lib/content";
-// import { Button } from "@/components/ui/Button";
+import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
@@ -45,10 +45,9 @@ export function Community() {
               It is the friends we made in the hostels and labs, the lecturers who believed in us, and the students who now
               sit where we once sat. Those friendships did not end at graduation, and neither does our relationship with the Faculty.
             </p>
-            {/* CLIENT PREVIEW: hidden until the page is approved. Uncomment to restore.
             <Button href="/members" tone="maroon" arrow className="max-lg:hidden">
               Meet Our Members
-            </Button> */}
+            </Button>
           </div>
         </div>
 
@@ -70,10 +69,9 @@ export function Community() {
         <div className="mt-4 lg:hidden">
           <Quote />
         </div>
-        {/* CLIENT PREVIEW: hidden until the page is approved. Uncomment to restore.
         <Button href="/members" tone="maroon" arrow block className="mt-5 min-h-[52px] lg:hidden">
           Meet Our Members
-        </Button> */}
+        </Button>
       </Container>
     </section>
   );

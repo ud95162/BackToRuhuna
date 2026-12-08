@@ -14,17 +14,6 @@ const involved = [
   { label: "Members Portal", href: "/portal" },
 ];
 
-// CLIENT PREVIEW: only Home links for now; the other items show as plain text.
-// Render every item through <Link> again to restore the links.
-function FooterLink({ label, href }: { label: string; href: string }) {
-  if (href !== "/") return <span className={`${linkCls} cursor-default hover:text-on-maroon-muted`}>{label}</span>;
-  return (
-    <Link href={href} className={linkCls}>
-      {label}
-    </Link>
-  );
-}
-
 // TODO: replace with the real social profile URLs.
 const social = [
   { label: "Facebook", href: "#", path: "M15 3h-2a4 4 0 0 0-4 4v3H7v4h2v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h2z" },
@@ -67,13 +56,17 @@ export function SiteFooter() {
           <nav aria-label="Explore">
             <h3 className={headCls}>Explore</h3>
             {explore.map((l) => (
-              <FooterLink key={l.label} {...l} />
+              <Link key={l.label} href={l.href} className={linkCls}>
+                {l.label}
+              </Link>
             ))}
           </nav>
           <nav aria-label="Get involved">
             <h3 className={headCls}>Get Involved</h3>
             {involved.map((l) => (
-              <FooterLink key={l.label} {...l} />
+              <Link key={l.label} href={l.href} className={linkCls}>
+                {l.label}
+              </Link>
             ))}
           </nav>
           <div className="col-span-2 lg:col-span-1">

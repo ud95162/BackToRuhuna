@@ -1,7 +1,7 @@
 import Image from "next/image";
-// import Link from "next/link";
+import Link from "next/link";
 import type { Campaign } from "@/lib/content";
-// import { Button } from "@/components/ui/Button";
+import { Button } from "@/components/ui/Button";
 
 export const badge: Record<Campaign["status"], { label: string; className: string }> = {
   active: { label: "Active", className: "bg-maroon-700 text-white" },
@@ -28,15 +28,13 @@ export function CampaignCard({ c }: { c: Campaign }) {
       </div>
       <div className="flex flex-1 flex-col gap-2.5 p-5 sm:gap-3 sm:px-6 sm:pt-6 sm:pb-7">
         <h3 className="m-0 text-[20px] font-extrabold leading-[26px] tracking-[-0.01em] sm:text-[24px] sm:leading-[30px]">
-          {c.title}
-          {/* CLIENT PREVIEW: hidden until the page is approved. Uncomment to restore.
-              Stretched link: its ::after covers the whole card, so a click anywhere opens the campaign.
+          {/* Stretched link: its ::after covers the whole card, so a click anywhere opens the campaign. */}
           <Link
             href={`/campaigns/${c.slug}`}
             className="text-ink no-underline after:absolute after:inset-0 after:content-[''] focus-visible:outline-none"
           >
             {c.title}
-          </Link> */}
+          </Link>
         </h3>
         <p className="m-0 text-[14px] leading-[22px] text-ink-muted sm:text-[15px] sm:leading-6">{c.text}</p>
         <div className="mt-auto pt-1.5">
@@ -60,8 +58,7 @@ export function CampaignCard({ c }: { c: Campaign }) {
             <b className="text-maroon-700">{c.percent}%</b>
           </div>
         </div>
-        {/* CLIENT PREVIEW: hidden until the page is approved. Uncomment to restore.
-            Visual cue only: the card link above already covers it, so keep it out of the tab order.
+        {/* Visual cue only: the card link above already covers it, so keep it out of the tab order. */}
         <Button
           href={`/campaigns/${c.slug}`}
           tone="maroon"
@@ -71,7 +68,7 @@ export function CampaignCard({ c }: { c: Campaign }) {
           className="mt-1.5 w-full group-hover:bg-maroon-700 group-hover:text-white sm:mt-2 sm:w-auto sm:self-start"
         >
           Support Campaign
-        </Button> */}
+        </Button>
       </div>
     </article>
   );
