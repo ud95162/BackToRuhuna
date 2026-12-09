@@ -46,21 +46,21 @@ public/images/        Campus photography (compressed)
 - **Colours** come only from the tokens in `globals.css` (maroon, gold, warm neutrals). Gold is never used as text on white.
 - **Motion** is restrained: count-up stats, fade-in reveals, slow image zoom on hover, header compaction on scroll.
   All of it switches off under `prefers-reduced-motion`. No floating bubbles or particles.
-- **Mobile** is designed, not stacked: campaign and scholarship cards become swipe rails, stats go 2 x 2, the timeline
+- **Mobile** is designed, not stacked: programme cards become a swipe rail, stats go 2 x 2, the timeline
   turns vertical, and the menu becomes a full-screen maroon overlay.
 
 ## Before launch: placeholders to replace
 
 | What | Where |
 |---|---|
-| Official University of Ruhuna emblem | `components/ui/EmblemPlaceholder.tsx` (header and footer) |
+| A vector (SVG) copy of the logo, if the client has one | `public/images/logo-emblem.png`, `src/app/icon.png` |
 | Century Gothic web font files (if licensed) | `public/fonts/` and the commented `@font-face` rules in `globals.css` |
-| Stats, campaign amounts, scholarship counts, impact figures | `lib/content.ts` (all sample data) |
-| Timeline years (2019 to 2026) | `lib/content.ts` (sample; 1978 founding year is real) |
-| Alumni quote and name (Nadeesha Perera is fictional) | `lib/content.ts` (use a real, consented quote) |
+| Figures shown as "—" (members, contributions, impact, programme finances) | `lib/content.ts` or the API |
+| Timeline `upcoming` flags, once each milestone happens | `lib/content.ts` |
+| Member profiles (consented only) | `lib/members.ts` |
 | Social media URLs | `components/sections/SiteFooter.tsx` |
 | Newsletter submission | `components/sections/NewsletterForm.tsx` (`handleSubmit` TODO) |
-| Pages linked from the nav and cards | `/about`, `/members`, `/contact`, `/join`, `/campaigns/[slug]`, `/scholarships/[slug]` |
+| Online contributions (buttons currently open Contact) | `donateUrl` per programme |
 
 ## Photo rights
 

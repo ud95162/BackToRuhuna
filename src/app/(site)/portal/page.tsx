@@ -58,7 +58,7 @@ export default async function PortalPage() {
   const tiles = [
     { value: lkr(stats.totalContributed), label: "Total contributed" },
     { value: `${years} ${years === 1 ? "year" : "years"}`, label: "Member for" },
-    { value: String(stats.campaignsSupported), label: "Campaigns supported" },
+    { value: String(stats.campaignsSupported), label: "Programmes supported" },
     { value: `${stats.networkMembers.toLocaleString("en-US")}+`, label: "Members in the network" },
   ];
 
@@ -198,7 +198,7 @@ export default async function PortalPage() {
                 </dl>
               </Card>
 
-              <Card title="Campaigns I Support" action={<TextLink href="/campaigns" className="min-h-0 text-[11px] sm:text-[12px]">All campaigns</TextLink>}>
+              <Card title="Programmes I Support" action={<TextLink href="/campaigns" className="min-h-0 text-[11px] sm:text-[12px]">All programmes</TextLink>}>
                 <ul className="m-0 list-none space-y-4 p-0">
                   {campaigns.map((c) => (
                     <li key={c.slug}>

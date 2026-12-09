@@ -95,7 +95,7 @@
    hides itself in CSS, so the page is never stuck behind it if JavaScript fails. */
 .launch {
   background: radial-gradient(ellipse at 50% 55%, #5a1020 0%, #2a070f 48%, #0d0205 100%);
-  animation: launch-out 800ms var(--ease-brand) 18800ms forwards;
+  animation: launch-out 800ms var(--ease-brand) forwards; /* delay set by LaunchIntro */
 }
 .launch-keepsake {
   animation: launch-keepsake 1400ms var(--ease-brand) both;
@@ -126,7 +126,7 @@
   filter: drop-shadow(0 6px 22px rgba(0, 0, 0, 0.75));
   animation: launch-shimmer 3s linear 2.4s infinite;
 }
-.launch-bar { transform-origin: left; animation: launch-bar 18800ms linear both; }
+.launch-bar { transform-origin: left; animation: launch-bar linear both; }
 /* Memory scenes: fade through one another while the photo drifts closer. */
 .launch-scene { isolation: isolate; animation: launch-scene 3100ms ease both; }
 .launch-photo { animation: launch-drift 3100ms linear both; }

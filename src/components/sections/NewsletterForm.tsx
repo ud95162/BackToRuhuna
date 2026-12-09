@@ -17,10 +17,13 @@ export function NewsletterForm() {
       onSubmit={handleSubmit}
       className="mb-8 flex flex-col gap-6 border-b border-maroon-800 pb-8 sm:mb-12 sm:pb-12 lg:flex-row lg:items-center lg:justify-between"
     >
-      <div className="lg:flex-[1_1_320px]">
-        <p className="m-0 mb-1.5 text-[11px] font-bold uppercase leading-4 tracking-[0.22em] text-gold-500 sm:text-[12px] sm:tracking-[0.24em]">Stay Connected</p>
+      <div className="lg:flex-[1_1_420px]">
         <p className="m-0 text-[20px] font-black uppercase leading-[26px] text-white sm:text-[24px] sm:leading-[30px]">
-          News from the Faculty, once a month
+          Stay Connected with Back to Ruhuna
+        </p>
+        <p className="m-0 mt-2 max-w-[520px] text-[14px] leading-[22px]">
+          Receive updates on our fundraising programmes, approved projects, alumni activities, annual gatherings and the
+          impact we create together.
         </p>
       </div>
       {done ? (
@@ -38,7 +41,7 @@ export function NewsletterForm() {
             type="email"
             required
             autoComplete="email"
-            placeholder="Your email address"
+            placeholder="Enter your email address"
             className="min-h-[52px] w-full min-w-0 flex-1 rounded-md border border-maroon-700 bg-transparent px-4 text-base text-white placeholder:text-on-maroon-dim sm:min-h-11 sm:border-0"
           />
           <button

@@ -1,143 +1,190 @@
 /**
- * Home page content.
+ * Site content, from the client's "Website Content Update" (December 2026).
  *
- * SAMPLE DATA: every figure, amount, year (except the 1978 founding year),
- * name and quote below is placeholder content from the design. Replace with
- * audited figures and consented quotes before launch, or load from the CMS/API.
+ * Figures the client has not supplied yet are null and show as "—". Never fill
+ * them with sample numbers: use audited figures or load them from the API.
  */
+
+export const brand = {
+  motto: "Reconnect | Celebrate | Give Back",
+  tagline: "United by Roots. Driven by Purpose.",
+};
+
+export const contact = {
+  email: "info@backtoruhuna.com",
+  website: "www.backtoruhuna.com",
+  address: "University of Ruhuna, Matara, Sri Lanka",
+};
 
 export const nav = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about" },
   { label: "Members", href: "/members" },
-  { label: "Campaigns", href: "/campaigns" },
+  { label: "Our Programmes", href: "/campaigns" },
   { label: "Contact", href: "/contact" },
 ] as const;
 
 export type Stat = {
-  value: number;
+  value: number | null; // null: no data yet
   label: string;
   prefix?: string;
   suffix?: string;
   decimals?: number;
-  note?: string;
 };
 
 export const headlineStats: Stat[] = [
-  { value: 12500, label: "Registered Members", suffix: "+" },
-  { value: 8.5, label: "Funds Raised", prefix: "LKR", suffix: "M+", decimals: 1 },
-  { value: 18, label: "Active Campaigns" },
-  { value: 125, label: "Scholarships Supported", suffix: "+" },
+  { value: null, label: "Registered Members" },
+  { value: null, label: "Total Contributions (LKR)" },
+  { value: 3, label: "Fundraising Programmes" },
+  { value: null, label: "Projects Supported" },
 ];
 
 export const impactStats: Stat[] = [
-  { value: 320, label: "Scholarships Awarded", suffix: "+", note: "across all departments" },
-  { value: 1150, label: "Students Supported", suffix: "+", note: "through bursaries and awards" },
-  { value: 42, label: "Campaigns Completed", note: "fully funded and delivered" },
-  { value: 27, label: "Projects Funded", note: "labs, library and facilities" },
-  { value: 3400, label: "Alumni Involved", suffix: "+", note: "as donors, mentors and volunteers" },
+  { value: null, label: "Students Supported" },
+  { value: null, label: "Research Projects Supported" },
+  { value: null, label: "Community Projects Supported" },
+  { value: null, label: "Total Funds Disbursed" },
+  { value: null, label: "Alumni Contributed" },
 ];
 
+// Set `upcoming` to false only once the milestone has actually happened.
 export const timeline = [
-  { year: "2019", text: "Back to Ruhuna founded by alumni volunteers" },
-  { year: "2020", text: "First alumni scholarship awarded" },
-  { year: "2022", text: "Science Library Renewal launched" },
-  { year: "2024", text: "1,000 students supported" },
-  { year: "2026", text: "Members directory opens" },
+  {
+    date: "December 2026",
+    title: "The Beginning of Back to Ruhuna",
+    text: "The inaugural gathering of Ruhuna Science alumni from the 36th, 37th, 38th, 39th and 40th batches, marking the beginning of a collective journey of reconnecting, celebrating and giving back.",
+    upcoming: true,
+  },
+  {
+    date: "12 December 2026",
+    title: "Launch of the Back to Ruhuna Platform",
+    text: "The planned launch of a dedicated digital platform enabling alumni to contribute towards selected fundraising programmes and follow their collective impact.",
+    upcoming: true,
+  },
 ];
+
+/** A committee-approved project, published on its programme page. Protect personal details. */
+export type Project = {
+  name: string;
+  description: string;
+  owner: string; // responsible person or university unit
+  approvedOn: string;
+  approved: string; // LKR amounts, formatted
+  disbursed: string;
+  utilised: string;
+  status: "Approved" | "Ongoing" | "Completed";
+  outcomes?: string;
+  documents?: { label: string; href: string }[];
+};
 
 export type Campaign = {
   slug: string;
   title: string;
-  text: string;
-  raised: string;
-  target: string;
-  percent: number;
-  status: "active" | "ending" | "funded" | "closed";
+  heading?: string; // full title on the programme page
+  tagline?: string;
+  category?: string;
+  text: string; // home page card
+  summary?: string; // programmes page card
+  description?: string[];
+  cta?: string;
+  // Money is undefined until real figures exist.
+  contributed?: string;
+  approved?: string;
+  disbursed?: string;
+  balance?: string;
+  projectsSupported?: number;
+  target?: string; // only for an approved target; shows the progress bar
+  percent?: number;
+  projects?: Project[];
   image: string;
   imageAlt: string;
 };
 
 export const campaigns: Campaign[] = [
   {
-    slug: "science-library-renewal",
-    title: "Science Library Renewal",
-    text: "New reading spaces, digital journals and research databases for undergraduates and postgraduate researchers.",
-    raised: "LKR 2.4M",
-    target: "LKR 3.5M",
-    percent: 69,
-    status: "active",
+    slug: "mansala-programme",
+    title: "Mansala Programme",
+    heading: "Mansala Programme – Ruhuna Science",
+    tagline: "Together for a Better Community",
+    category: "Community & Social Impact",
+    text: "Supporting meaningful community initiatives undertaken through the Mansala Programme of Ruhuna Science, creating positive and lasting social impact.",
+    summary: "Supporting meaningful community initiatives undertaken through the Mansala Programme of Ruhuna Science.",
+    description: [
+      "The Mansala Programme fundraising initiative brings together contributions from Ruhuna Science alumni to support meaningful projects undertaken through the Mansala Programme. Through this fund, Back to Ruhuna aims to strengthen the university’s contribution to society by supporting initiatives that create positive and lasting social impact.",
+      "Alumni can contribute towards this programme at any time, regardless of the size of their contribution. Individual project proposals will be evaluated by the Back to Ruhuna Committee, and approved funding will be allocated to the respective project owners.",
+      "Details of approved projects, funding allocations, progress and outcomes will be published on this platform, ensuring transparency and accountability. Together, we can extend the positive impact of Ruhuna Science beyond the university.",
+    ],
+    cta: "Contribute to Mansala",
     image: "/images/fisheries-building.jpg",
     imageAlt: "Faculty building on the Wellamadama campus",
   },
   {
-    slug: "laboratory-equipment-fund",
-    title: "Laboratory Equipment Fund",
-    text: "Modern instruments for chemistry, physics and molecular biology teaching laboratories.",
-    raised: "LKR 1.1M",
-    target: "LKR 4.0M",
-    percent: 28,
-    status: "ending",
+    slug: "research-support-fund",
+    title: "Research Support Fund",
+    tagline: "Investing in Knowledge, Innovation and Discovery",
+    category: "Research & Innovation",
+    text: "Supporting scientific research, innovation and academic development within the Faculty of Science, University of Ruhuna.",
+    summary: "Supporting scientific research, innovation and academic development within the Faculty of Science.",
+    description: [
+      "Scientific research plays a vital role in addressing challenges, advancing knowledge and creating opportunities for a better future. The Back to Ruhuna Research Support Fund enables graduates of the Faculty of Science to collectively support research and innovation initiatives within the University of Ruhuna.",
+      "Through our contributions, we aim to create opportunities for promising scientific research, support research-related resources and strengthen the academic and research capabilities of our university.",
+      "Research project proposals submitted under this programme will be evaluated by the Back to Ruhuna Committee. Approved funding will be allocated to the respective project owners. Project details, funding allocations, implementation progress and research outcomes will be published on this platform to ensure transparency.",
+      "Together, we can invest in the next generation of scientific discoveries.",
+    ],
+    cta: "Contribute to Research",
     image: "/images/coast-aerial-wide.jpg",
     imageAlt: "Aerial view of the campus beside the sea",
   },
   {
-    slug: "first-year-bursary",
-    title: "First-Year Bursary",
-    text: "Helping students from rural Southern Province families settle into their first year at Wellamadama.",
-    raised: "LKR 1.5M",
-    target: "LKR 1.5M",
-    percent: 100,
-    status: "funded",
+    slug: "scholarship-fund",
+    title: "Scholarship Fund",
+    tagline: "Creating Opportunities. Changing Futures.",
+    category: "Education & Student Support",
+    text: "Providing financial support to deserving students of the Faculty of Science, helping them overcome financial barriers and achieve their academic aspirations.",
+    summary: "Providing financial support to deserving students, enabling them to continue their education and achieve their full potential.",
+    description: [
+      "Every deserving student should have the opportunity to pursue higher education and achieve their full potential, regardless of financial circumstances. The Back to Ruhuna Scholarship Fund brings together alumni contributions to support students of the Faculty of Science who require financial assistance to continue their academic journey.",
+      "Through collective giving, we aim to help students overcome financial barriers, focus on their education and build a brighter future. Scholarship initiatives and funding allocations will be reviewed and approved by the Back to Ruhuna Committee through appropriate selection and approval procedures.",
+      "Funding allocations and programme outcomes will be published transparently while respecting the privacy and dignity of scholarship recipients. Together, we can create opportunities that transform lives.",
+    ],
+    cta: "Contribute to Scholarships",
     image: "/images/quadrangle-red-roofs.jpg",
     imageAlt: "Red-roofed buildings around the quadrangle",
   },
 ];
 
 export const reasons = [
-  { title: "Supporting current students", text: "Bursaries, books and hostel help when it matters most." },
-  { title: "Creating scholarships", text: "Named awards that recognise talent in every department." },
-  { title: "Strengthening the Faculty", text: "Labs, library and learning spaces fit for modern science." },
-  { title: "Supporting academic initiatives", text: "Research seminars, conferences and visiting lecturers." },
-  { title: "Connecting alumni", text: "Reunions, batch networks and a members directory." },
-  { title: "Building future opportunities", text: "Mentoring, internships and careers advice from alumni." },
+  { title: "Give Back", text: "Express our gratitude by supporting meaningful university initiatives." },
+  { title: "Empower Students", text: "Create opportunities for deserving students to pursue their education." },
+  { title: "Support Research", text: "Encourage scientific research, innovation and academic development." },
+  { title: "Create Social Impact", text: "Support meaningful community initiatives through Ruhuna Science." },
+  { title: "Reconnect & Celebrate", text: "Renew friendships and celebrate shared memories through annual alumni gatherings." },
+  { title: "Build Networks", text: "Strengthen professional relationships and collaboration across the alumni community." },
 ];
 
-export const scholarships = [
+export const fundingSteps = [
   {
-    slug: "alumni-merit-scholarship",
-    title: "Alumni Merit Scholarship",
-    focus: "Academic excellence",
-    text: "Annual awards for the highest-achieving students in each Science department.",
-    supported: 48,
-    image: "/images/green-quad.jpg",
-    imageAlt: "Green lawns between the Faculty buildings",
+    icon: "contribute",
+    title: "Contribute",
+    text: "Alumni contribute to one or more of our three selected fundraising programmes through the Back to Ruhuna platform.",
   },
   {
-    slug: "rural-access-bursary",
-    title: "Rural Access Bursary",
-    focus: "First-generation students",
-    text: "Monthly support for students who are the first in their family to attend university.",
-    supported: 72,
-    image: "/images/rainy-lawn.jpg",
-    imageAlt: "Campus lawn after the rain",
+    icon: "approve",
+    title: "Evaluate & Approve",
+    text: "The Back to Ruhuna Committee evaluates project proposals submitted under each programme and approves appropriate funding allocations.",
   },
   {
-    slug: "women-in-science-fund",
-    title: "Women in Science Fund",
-    focus: "Research and mentoring",
-    text: "Research grants and mentoring for women pursuing postgraduate study in science.",
-    supported: 31,
-    image: "/images/main-buildings-aerial.jpg",
-    imageAlt: "Aerial view of the main University buildings",
+    icon: "report",
+    title: "Implement & Report",
+    text: "Approved funds are allocated to project owners, with funding details, project progress and outcomes published on the platform to ensure transparency.",
   },
-];
+] as const;
 
+// An organisational message, until a genuine (consented) testimonial is available.
 export const testimonial = {
   quote:
-    "Ruhuna gave me far more than a degree. The friends I made in those labs are still the first people I call, and giving back is how we say thank you.",
-  name: "Nadeesha Perera",
-  detail: "Class of 2009 · Chemistry",
+    "We came to Ruhuna to learn, grew together through shared experiences, and left with friendships and memories that will last a lifetime. Now, together, we have an opportunity to give something back.",
+  name: "The Back to Ruhuna Community",
 };
 
 export const community = [
@@ -148,22 +195,24 @@ export const community = [
   { src: "/images/campus-canopy.jpg", alt: "Red roofs among the campus trees" },
 ];
 
-/**
- * About page content. SAMPLE COPY: replace the wording with text approved by
- * the Back to Ruhuna committee before launch.
- */
 export const about = {
+  lead: "A lifelong community of Ruhuna Science graduates, united by our shared roots and commitment to giving back to the university that shaped our lives.",
   intro: [
-    "Back to Ruhuna is a community of Faculty of Science alumni, academics, students and friends of the University of Ruhuna. We stay connected to the place that shaped us and to each other.",
-    "What began as a small group of alumni volunteers is now a growing network that funds scholarships, equips laboratories and renews learning spaces, so the Faculty keeps opening doors for the students who follow us.",
+    "Back to Ruhuna is an alumni-led initiative of graduates from the Faculty of Science, University of Ruhuna, bringing together alumni across different batches, professions and geographical locations.",
+    "Our initiative is founded on a simple belief — that we have a responsibility to give something back to the place where our journeys began and where we were shaped into who we are today.",
+    "Through a dedicated digital platform, we enable alumni to collectively contribute towards selected fundraising programmes that support education, scientific research and meaningful community initiatives.",
+    "The funds raised through each programme are allocated to individual projects following evaluation and approval by the Back to Ruhuna Committee. Details of approved projects, funding allocations and project outcomes are published on the platform, ensuring transparency and accountability.",
+    "Beyond fundraising, Back to Ruhuna provides opportunities for alumni to reconnect with friends, celebrate shared memories and strengthen professional networks through our annual gathering and other alumni activities. Together, we aim to build a culture of gratitude, unity and collective responsibility that continues across generations.",
   ],
-  mission: "To bring Faculty of Science alumni together and turn that goodwill into practical support for students, staff and facilities.",
-  vision: "A Faculty of Science where every talented student can learn, research and thrive, whatever their background.",
+  mission:
+    "To unite graduates of the Faculty of Science, University of Ruhuna, through a transparent and inclusive platform that enables collective contributions, supports meaningful university initiatives and strengthens lifelong alumni relationships.",
+  vision:
+    "To build a united alumni community that gives back to the university that shaped us, creating lasting opportunities and a better future for generations to come.",
   values: [
-    { title: "Gratitude", text: "We give back because Ruhuna gave to us." },
-    { title: "Transparency", text: "Every campaign reports where the money goes." },
-    { title: "Inclusion", text: "Every batch, department and background belongs here." },
-    { title: "Volunteering", text: "We are run by alumni who give their time freely." },
+    { title: "Gratitude", text: "Giving back to the university that shaped our knowledge, character and future." },
+    { title: "Transparency", text: "Ensuring accountability and visibility in every contribution, funding decision and supported project." },
+    { title: "Unity & Inclusion", text: "Bringing together all Ruhuna Science graduates, regardless of batch, profession or location." },
+    { title: "Collective Responsibility", text: "Working together to create meaningful opportunities and lasting value for future generations." },
   ],
 };
 
@@ -181,10 +230,11 @@ export const launch = {
   music: "",
   // Swap in real alumni photos (with permission) when they arrive.
   memories: [
-    { image: "/images/university-sign.jpg", line: "Remember where it all began?" },
-    { image: "/images/hillside-building.jpg", line: "The lecture halls. The friends." },
-    { image: "/images/coast-aerial-wide.jpg", line: "Those evenings by the sea." },
-    { image: "/images/science-gate.jpg", line: "It's time to come back." },
+    { image: "/images/university-sign.jpg", line: "A place where our journey began…" },
+    { image: "/images/hillside-building.jpg", line: "Where knowledge shaped our minds…" },
+    { image: "/images/green-quad.jpg", line: "Where friendships became lifelong bonds…" },
+    { image: "/images/coast-aerial-wide.jpg", line: "Where we became who we are today…" },
+    { image: "/images/science-gate.jpg", line: "It is time to reconnect, celebrate and give back." },
   ],
   // Photo cards that drift in around the welcome words.
   keepsakes: [
@@ -196,5 +246,5 @@ export const launch = {
   eyebrow: "Faculty of Science · University of Ruhuna",
   greeting: "Welcome to",
   title: "Back to Ruhuna",
-  tagline: "Reconnect. Give Back. Grow Together.",
+  tagline: brand.tagline,
 };

@@ -6,8 +6,8 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { getCampaigns } from "@/lib/campaigns";
 
 export const metadata: Metadata = {
-  title: "Campaigns",
-  description: "Support alumni-led campaigns that create opportunities for Faculty of Science students at the University of Ruhuna.",
+  title: "Our Programmes",
+  description: "Contribute to the Mansala Programme, Research Support Fund and Scholarship Fund of Back to Ruhuna.",
 };
 
 export const revalidate = 60;
@@ -25,16 +25,27 @@ export default async function CampaignsPage({ searchParams }: Props) {
     <section className="px-5 pt-28 pb-16 sm:px-[clamp(16px,4vw,48px)] sm:pt-36 sm:pb-[clamp(64px,9vw,112px)]">
       <Container>
         <SectionHeading
-          eyebrow="Campaigns"
-          title="Make an Impact"
-          lead="Together, we can create opportunities for the next generation of Ruhuna students."
+          eyebrow="Make an Impact"
+          title="Giving Together. Creating Lasting Opportunities."
+          lead={
+            <>
+              Small contributions from many individuals can create extraordinary opportunities. Back to Ruhuna provides a
+              common platform for graduates of the Faculty of Science to collectively contribute towards selected
+              fundraising programmes that support our university and its community.
+              <span className="mt-4 block">
+                Each contribution becomes part of a dedicated programme fund, with individual projects evaluated and
+                approved by the Back to Ruhuna Committee. Explore our programmes and become part of our collective journey
+                of giving back.
+              </span>
+            </>
+          }
         />
         {campaigns.length === 0 ? (
-          <p className="text-ink-muted">No campaigns to show right now. Please check back soon.</p>
+          <p className="text-ink-muted">No programmes to show right now. Please check back soon.</p>
         ) : (
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
             {campaigns.map((c) => (
-              <CampaignCard key={c.slug} c={c} />
+              <CampaignCard key={c.slug} c={c} variant="list" />
             ))}
           </div>
         )}

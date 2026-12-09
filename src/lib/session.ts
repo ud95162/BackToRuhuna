@@ -80,9 +80,9 @@ const DEMO_MEMBER: PortalData = {
   stats: { totalContributed: 315000, campaignsSupported: 3, networkMembers: 12500 },
   donations: { total: 315000, thisYear: 60000, yearLabel: "2026/27" },
   campaigns: [
-    { slug: "science-library-renewal", title: "Science Library Renewal", percent: 69 },
-    { slug: "laboratory-equipment-fund", title: "Laboratory Equipment Fund", percent: 28 },
-    { slug: "first-year-bursary", title: "First-Year Bursary", percent: 100 },
+    { slug: "mansala-programme", title: "Mansala Programme", percent: 69 },
+    { slug: "research-support-fund", title: "Research Support Fund", percent: 28 },
+    { slug: "scholarship-fund", title: "Scholarship Fund", percent: 100 },
   ],
   events: [
     { date: "2027-02-20", title: "Annual Alumni Meet 2027", place: "Faculty of Science, Wellamadama" },
@@ -96,9 +96,9 @@ const DEMO_MEMBER: PortalData = {
     },
   ],
   activity: [
-    { date: "2026-10-20", title: "Made a donation", detail: "LKR 60,000 to Science Library Renewal", kind: "donation" },
+    { date: "2026-10-20", title: "Made a donation", detail: "LKR 60,000 to the Mansala Programme", kind: "donation" },
     { date: "2026-03-31", title: "Membership renewed", detail: "Annual fee paid for 2025/26", kind: "membership" },
-    { date: "2026-02-10", title: "Supported a campaign", detail: "Laboratory Equipment Fund", kind: "campaign" },
+    { date: "2026-02-10", title: "Supported a programme", detail: "Research Support Fund", kind: "campaign" },
     { date: "2025-12-15", title: "Attended an event", detail: "Alumni webinar", kind: "event" },
     { date: "2025-11-28", title: "Updated profile", detail: "Added current role and location", kind: "profile" },
   ],

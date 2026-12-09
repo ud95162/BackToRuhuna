@@ -41,10 +41,18 @@ export function WhyRuhuna() {
           <h2 className="mt-2 mb-4 text-[30px] font-black uppercase leading-[1.12] tracking-[-0.02em] sm:mb-5 sm:text-[clamp(34px,3.6vw,48px)]">
             Giving Back to the Place That Shaped Us
           </h2>
-          <p className="mb-6 text-base leading-[26px] text-ink-muted sm:mb-8 sm:text-[17px] sm:leading-7">
-            Every one of us left Wellamadama with more than a degree. Back to Ruhuna turns that shared debt of gratitude
-            into practical support, so the Faculty of Science keeps opening doors for students the way it opened them for us.
-          </p>
+          <div className="mb-6 space-y-4 text-base leading-[26px] text-ink-muted sm:mb-8 sm:text-[17px] sm:leading-7">
+            <p className="m-0">
+              The University of Ruhuna gave us more than an education. It gave us knowledge, opportunities, friendships
+              and experiences that shaped our lives.
+            </p>
+            <p className="m-0">
+              Back to Ruhuna was created with a simple purpose — to bring together graduates of the Faculty of Science
+              and provide a common platform to give something back to the university that made us who we are today.
+              Through collective contributions, transparent fund management and meaningful alumni engagement, we aim to
+              create a lasting legacy for future generations.
+            </p>
+          </div>
           <ol className="m-0 grid list-none gap-x-8 p-0 sm:grid-cols-2">
             {reasons.map((r, i) => (
               <li key={r.title} className="flex gap-3.5 border-t border-line py-3.5 sm:gap-4 sm:py-4">

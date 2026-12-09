@@ -10,10 +10,10 @@ export const metadata: Metadata = {
     template: "%s | Back to Ruhuna",
   },
   description:
-    "Back to Ruhuna brings together Faculty of Science alumni, academics, students and friends of Ruhuna to strengthen the community and support future generations.",
+    "An alumni-led initiative of graduates from the Faculty of Science, University of Ruhuna, dedicated to giving back, reconnecting alumni and celebrating lifelong friendships.",
   openGraph: {
     title: "Back to Ruhuna",
-    description: "Reconnect. Give Back. Grow Together.",
+    description: "Reconnect | Celebrate | Give Back. United by Roots. Driven by Purpose.",
     images: ["/images/hero-aerial-golden-hour.jpg"],
     locale: "en_LK",
     type: "website",

@@ -22,7 +22,6 @@ function Quote() {
       <blockquote className="m-0 text-[18px] italic leading-7 sm:text-[22px] sm:leading-[34px]">{testimonial.quote}</blockquote>
       <figcaption className="border-t border-maroon-800 pt-3 sm:pt-4">
         <b className="block text-[14px] leading-[22px] sm:text-[15px]">{testimonial.name}</b>
-        <span className="text-[12px] leading-5 text-on-maroon-muted sm:text-[13px]">{testimonial.detail}</span>
       </figcaption>
     </figure>
   );
@@ -33,18 +32,26 @@ export function Community() {
   return (
     <section className="px-5 py-16 sm:px-[clamp(16px,4vw,48px)] sm:py-[clamp(64px,9vw,128px)]">
       <Container>
-        <div className="mb-6 flex flex-col gap-3 sm:mb-12 lg:flex-row lg:items-end lg:gap-12">
+        <div className="mb-6 flex flex-col gap-3 sm:mb-12 lg:flex-row lg:items-start lg:gap-12">
           <div className="lg:flex-[1_1_480px]">
             <Eyebrow>Our Community</Eyebrow>
             <h2 className="mt-2 mb-0 text-[30px] font-black uppercase leading-[1.12] tracking-[-0.02em] sm:text-[clamp(34px,3.6vw,48px)]">
-              Ruhuna Is More Than a Place
+              Friendships That Last a Lifetime
             </h2>
           </div>
           <div className="lg:flex-[1_1_380px]">
-            <p className="m-0 text-base leading-[26px] text-ink-muted sm:text-[17px] sm:leading-7 lg:mb-6">
-              It is the friends we made in the hostels and labs, the lecturers who believed in us, and the students who now
-              sit where we once sat. Those friendships did not end at graduation, and neither does our relationship with the Faculty.
-            </p>
+            <div className="space-y-4 text-base leading-[26px] text-ink-muted sm:text-[17px] sm:leading-7 lg:mb-6">
+              <p className="m-0">
+                Our university journey may have ended with graduation, but the friendships and connections we built at
+                Ruhuna continue throughout our lives. Back to Ruhuna brings together graduates of the Faculty of Science
+                from different batches, professions and countries, creating opportunities to reconnect, share experiences
+                and build meaningful professional networks.
+              </p>
+              <p className="m-0">
+                Through our annual alumni gathering, we celebrate our shared memories, strengthen friendships and renew
+                our collective commitment to giving back. Wherever life takes us, Ruhuna will always be part of who we are.
+              </p>
+            </div>
             <Button href="/members" tone="maroon" arrow className="max-lg:hidden">
               Meet Our Members
             </Button>
@@ -53,7 +60,7 @@ export function Community() {
 
         {/* Phones: compact 2-column grid, quote below. Desktop: mosaic with the quote set into it. */}
         <Reveal>
-          <div className="grid auto-rows-[140px] grid-cols-2 gap-2.5 sm:auto-rows-[200px] sm:gap-4 lg:grid-cols-4">
+          <div className="grid auto-rows-[140px] grid-cols-2 gap-2.5 sm:auto-rows-[200px] sm:gap-4 lg:auto-rows-[minmax(230px,auto)] lg:grid-cols-4">
             <Photo {...a} className="row-span-2" />
             <Photo {...b} />
             <div className="hidden row-span-2 lg:block">

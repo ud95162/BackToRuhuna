@@ -8,10 +8,10 @@ import { startLaunchMusic, type Music } from "@/lib/launch-music";
 import { launch } from "@/lib/content";
 
 // The show starts by itself: memories first, then the celebration.
-// Keep in step with the .launch and .launch-bar timings in globals.css.
 const SCENE_MS = 2700; // each memory
 const CELEBRATE_AT = SCENE_MS * launch.memories.length;
 const TOTAL_MS = CELEBRATE_AT + 8800;
+const FADE_MS = 800; // matches launch-out in globals.css
 
 // Shown only when the site is opened (or refreshed) on the home page, so a refresh
 // replays it at the event. Never when someone reaches Home from inside the site.
@@ -54,8 +54,8 @@ function Memories() {
 const spots = [
   { className: "left-[3%] top-[4%] sm:top-[12%]", tilt: -9 },
   { className: "right-[3%] top-[7%] sm:top-[15%]", tilt: 8 },
-  { className: "bottom-[11%] left-[6%] sm:bottom-[10%] sm:left-[7%]", tilt: 6 },
-  { className: "bottom-[13%] right-[6%] sm:bottom-[9%] sm:right-[7%]", tilt: -7 },
+  { className: "bottom-[11%] left-[6%] max-sm:[@media(max-height:760px)]:hidden sm:bottom-[10%] sm:left-[7%]", tilt: 6 },
+  { className: "bottom-[13%] right-[6%] max-sm:[@media(max-height:760px)]:hidden sm:bottom-[9%] sm:right-[7%]", tilt: -7 },
 ];
 
 // Soft golden lights drifting upwards: [left %, size px, delay s, duration s]
@@ -93,7 +93,7 @@ function Celebration() {
 
       <div className="relative z-10 flex flex-col items-center">
         <div className="launch-pop rounded-full shadow-[0_0_60px_12px_rgba(244,201,93,0.28)]">
-          <LogoMark className="!size-20 sm:!size-24" />
+          <LogoMark className="!size-24 sm:!size-36" />
         </div>
         <p className="launch-word mt-7 mb-0 text-[10px] font-bold uppercase tracking-[0.24em] text-gold-500 text-shadow-photo [animation-delay:0.3s] sm:text-[13px]">
           {launch.eyebrow}
@@ -187,7 +187,11 @@ export function LaunchIntro() {
   if (!show) return null;
 
   return (
-    <div ref={overlay} className="launch on-dark fixed inset-0 z-[60] overflow-hidden text-center text-white">
+    <div
+      ref={overlay}
+      className="launch on-dark fixed inset-0 z-[60] overflow-hidden text-center text-white"
+      style={{ animationDelay: `${TOTAL_MS - FADE_MS}ms` }}
+    >
       {celebrating ? (
         <Celebration />
       ) : (
@@ -201,7 +205,10 @@ export function LaunchIntro() {
       )}
 
       <div aria-hidden="true" className="absolute bottom-0 left-0 z-10 h-1 w-full bg-white/10">
-        <div className="launch-bar h-full bg-linear-to-r from-gold-600 to-gold-100" />
+        <div
+          className="launch-bar h-full bg-linear-to-r from-gold-600 to-gold-100"
+          style={{ animationDuration: `${TOTAL_MS - FADE_MS}ms` }}
+        />
       </div>
 
       <div className="absolute right-4 bottom-4 z-10 flex gap-2">

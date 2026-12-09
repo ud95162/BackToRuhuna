@@ -1,20 +1,17 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ContactForm } from "@/components/sections/ContactForm";
 import { JoinUs } from "@/components/sections/JoinUs";
+import { Button } from "@/components/ui/Button";
+import { contact } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Get in touch with the Back to Ruhuna team at the Faculty of Science, University of Ruhuna.",
+  description: "Get in touch with Back to Ruhuna, the Faculty of Science alumni initiative of the University of Ruhuna.",
 };
-
-// Optional public contact details, set in .env.local. Shown only when provided.
-const email = process.env.NEXT_PUBLIC_CONTACT_EMAIL;
-const phone = process.env.NEXT_PUBLIC_CONTACT_PHONE;
 
 // Google Maps without an API key: the embed and directions links both take a plain place query.
 const place = encodeURIComponent("Faculty of Science, University of Ruhuna, Wellamadama, Matara, Sri Lanka");
@@ -22,10 +19,10 @@ const mapEmbed = `https://www.google.com/maps?q=${place}&z=16&output=embed`;
 const directions = `https://www.google.com/maps/dir/?api=1&destination=${place}`;
 
 const topics = [
-  { title: "Membership", text: "Joining the network, your profile and the annual fee." },
-  { title: "Campaigns and donations", text: "How to give, receipts and where the money goes." },
-  { title: "Scholarships", text: "Funding a named award or asking about support." },
-  { title: "Volunteering", text: "Mentoring students or helping to run an event." },
+  { title: "Membership", text: "Assistance with alumni registration, member profiles and membership-related inquiries." },
+  { title: "Contributions", text: "Information about our fundraising programmes, contributions and payment-related inquiries." },
+  { title: "Project Funding", text: "Guidance on submitting project proposals, funding approvals and supported initiatives." },
+  { title: "Alumni Activities", text: "Information about annual gatherings, networking and other alumni engagement activities." },
 ];
 
 // Same section spacing, card and sub-heading styles as the About and Members pages.
@@ -43,45 +40,41 @@ export default function ContactPage() {
           <SectionHeading
             eyebrow="Contact"
             title="Get in Touch"
-            lead="Questions about membership, campaigns or scholarships? Send us a message and we will get back to you."
+            lead="Whether you are looking to reconnect with fellow alumni, contribute towards a fundraising programme, propose a meaningful university initiative or participate in our annual gathering, we would love to hear from you. Together, let us strengthen our Ruhuna Science community and give back to the place that shaped our lives."
           />
           <div className="grid items-start gap-6 lg:grid-cols-[1fr_380px] lg:gap-8">
             <ContactForm />
             <aside className="grid gap-6">
               <div className={card}>
-                <Eyebrow>Visit us</Eyebrow>
+                <Eyebrow>Contact Information</Eyebrow>
                 <p className={cardText}>
-                  Faculty of Science, University of Ruhuna
+                  <b className="block text-ink">Back to Ruhuna</b>
+                  Faculty of Science Alumni Initiative
                   <br />
-                  Wellamadama, Matara, Sri Lanka
+                  {contact.address}
                 </p>
-                <a href={directions} target="_blank" rel="noopener noreferrer" className={linkCls}>
-                  Get directions →
-                </a>
+                <p className={cardText}>
+                  Email:{" "}
+                  <a href={`mailto:${contact.email}`} className="break-all font-bold text-maroon-700">
+                    {contact.email}
+                  </a>
+                  <br />
+                  Website:{" "}
+                  <a href={`https://${contact.website}`} className="break-all font-bold text-maroon-700">
+                    {contact.website}
+                  </a>
+                </p>
               </div>
-              {(email || phone) && (
-                <div className={card}>
-                  <Eyebrow>Reach us</Eyebrow>
-                  <p className={cardText}>
-                    {email && (
-                      <a href={`mailto:${email}`} className="block break-all font-bold text-maroon-700">
-                        {email}
-                      </a>
-                    )}
-                    {phone && (
-                      <a href={`tel:${phone.replace(/\s/g, "")}`} className="block font-bold text-maroon-700">
-                        {phone}
-                      </a>
-                    )}
-                  </p>
-                </div>
-              )}
               <div className={card}>
                 <Eyebrow>Members</Eyebrow>
-                <p className={cardText}>See your profile, membership and giving history.</p>
-                <Link href="/portal" className={linkCls}>
-                  Members Portal →
-                </Link>
+                <h2 className="m-0 mt-4 text-[18px] font-extrabold leading-6">Already Part of Our Community?</h2>
+                <p className="m-0 mt-2 mb-5 text-[15px] leading-6 text-ink-muted">
+                  Access the Members Portal to manage your profile, stay connected with fellow graduates and follow our
+                  fundraising programmes.
+                </p>
+                <Button href="/portal" tone="maroon" arrow>
+                  Members Portal
+                </Button>
               </div>
             </aside>
           </div>
@@ -104,12 +97,18 @@ export default function ContactPage() {
 
       <section aria-labelledby="find-us" className={pad}>
         <Container>
-          <h2 id="find-us" className={subHead}>Find Us</h2>
+          <h2 id="find-us" className="m-0 mb-2 text-[24px] font-black uppercase leading-tight tracking-[-0.01em] sm:text-[30px]">Find Us</h2>
+          <p className="m-0 mb-6 text-[15px] leading-6 text-ink-muted">
+            University of Ruhuna, Wellamadama, Matara, Sri Lanka.{" "}
+            <a href={directions} target="_blank" rel="noopener noreferrer" className={linkCls}>
+              Get directions →
+            </a>
+          </p>
           <Reveal>
             <div className="overflow-hidden rounded-xl border border-line bg-surface-100 sm:rounded-2xl">
               <iframe
                 src={mapEmbed}
-                title="Map showing the Faculty of Science, University of Ruhuna"
+                title="Map showing the University of Ruhuna at Wellamadama"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
                 allowFullScreen

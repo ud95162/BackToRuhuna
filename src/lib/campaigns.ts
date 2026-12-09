@@ -1,12 +1,12 @@
 import "server-only";
-import { campaigns as sampleCampaigns, type Campaign } from "@/lib/content";
+import { campaigns as builtInCampaigns, type Campaign } from "@/lib/content";
 
 /**
  * Campaigns data layer.
  *
  * Loads campaigns from the Laravel GraphQL API (see docs/campaigns-graphql-spec.md).
- * If the API is not configured, unreachable or returns bad data, the sample
- * campaigns from content.ts are used so the site never breaks.
+ * If the API is not configured, unreachable or returns bad data, the three
+ * programmes in content.ts are used so the site never breaks.
  */
 
 const API_URL = process.env.GRAPHQL_API_URL;
@@ -35,12 +35,9 @@ type ApiCampaignDetail = ApiCampaign & {
   gallery?: ApiImage[] | null;
 };
 
-/** Card data plus the extra fields used on the detail page. */
+/** Card data plus the extra fields used on the programme page. */
 export type CampaignDetail = Campaign & {
-  description?: string;
   donorCount?: number;
-  endsAt?: string;
-  daysLeft?: number;
   donateUrl?: string;
   gallery: { src: string; alt: string }[];
 };
@@ -94,36 +91,26 @@ export function formatMoney({ amount, currency }: ApiMoney): string {
   return `${currency} ${Math.round(amount).toLocaleString("en-US")}`;
 }
 
-const statusMap: Record<ApiStatus, Campaign["status"]> = {
-  ACTIVE: "active",
-  ENDING: "ending",
-  FUNDED: "funded",
-  CLOSED: "closed",
-};
-
 function toCampaign(a: ApiCampaign): Campaign {
-  const percent = a.target.amount > 0 ? Math.floor((a.raised.amount / a.target.amount) * 100) : a.percentFunded;
+  const hasTarget = a.target.amount > 0;
   return {
     slug: a.slug,
     title: a.title,
     text: a.summary,
-    raised: formatMoney(a.raised),
-    target: formatMoney(a.target),
-    percent,
-    status: statusMap[a.status] ?? "active",
+    contributed: formatMoney(a.raised),
+    // A progress bar only when an approved target exists.
+    target: hasTarget ? formatMoney(a.target) : undefined,
+    percent: hasTarget ? Math.floor((a.raised.amount / a.target.amount) * 100) : undefined,
     image: a.coverImage.url,
     imageAlt: a.coverImage.alt,
   };
 }
 
 function toDetail(a: ApiCampaignDetail): CampaignDetail {
-  const daysLeft = a.endsAt ? Math.ceil((new Date(a.endsAt).getTime() - Date.now()) / 86_400_000) : undefined;
   return {
     ...toCampaign(a),
-    description: a.description ?? undefined,
+    description: a.description?.split(/\n{2,}/).filter(Boolean),
     donorCount: a.donorCount ?? undefined,
-    endsAt: a.endsAt ?? undefined,
-    daysLeft: daysLeft !== undefined && daysLeft >= 0 ? daysLeft : undefined,
     donateUrl: a.donateUrl ?? undefined,
     gallery: (a.gallery ?? []).map((g) => ({ src: g.url, alt: g.alt })),
   };
@@ -147,40 +134,34 @@ async function gql<T>(query: string, variables: Record<string, unknown> = {}): P
   return json.data;
 }
 
-// ---------------------------------------------------------------- sample data
+// ------------------------------------------------------------- built-in data
 
-function sampleDetail(c: Campaign): CampaignDetail {
-  return {
-    ...c,
-    description: `${c.text}\n\nThis is sample content. Full campaign details will appear here once the campaigns API is connected.`,
-    gallery: [],
-  };
-}
+const builtInDetail = (c: Campaign): CampaignDetail => ({ ...c, gallery: [] });
 
 // ---------------------------------------------------------------------- public
 
 export async function getFeaturedCampaigns(limit = 3): Promise<Campaign[]> {
-  if (!API_URL) return sampleCampaigns.slice(0, limit);
+  if (!API_URL) return builtInCampaigns.slice(0, limit);
   try {
     const d = await gql<{ campaigns: { data: ApiCampaign[] } }>(FEATURED_QUERY, { perPage: limit });
     return d.campaigns.data.map(toCampaign);
   } catch (err) {
-    console.error("[campaigns] featured failed, using sample data:", err);
-    return sampleCampaigns.slice(0, limit);
+    console.error("[campaigns] featured failed, using built-in data:", err);
+    return builtInCampaigns.slice(0, limit);
   }
 }
 
 export async function getCampaigns(opts: { page?: number; perPage?: number; status?: ApiStatus } = {}): Promise<CampaignPage> {
   const { page = 1, perPage = 9, status } = opts;
-  const sample = (): CampaignPage => {
-    const filtered = status ? sampleCampaigns.filter((c) => c.status === statusMap[status]) : sampleCampaigns;
+  const builtIn = (): CampaignPage => {
+    const filtered = builtInCampaigns;
     return {
       campaigns: filtered.slice((page - 1) * perPage, page * perPage),
       currentPage: page,
       lastPage: Math.max(1, Math.ceil(filtered.length / perPage)),
     };
   };
-  if (!API_URL) return sample();
+  if (!API_URL) return builtIn();
   try {
     const d = await gql<{ campaigns: { data: ApiCampaign[]; paginatorInfo: { currentPage: number; lastPage: number } } }>(
       LIST_QUERY,
@@ -192,33 +173,33 @@ export async function getCampaigns(opts: { page?: number; perPage?: number; stat
       lastPage: d.campaigns.paginatorInfo.lastPage,
     };
   } catch (err) {
-    console.error("[campaigns] list failed, using sample data:", err);
-    return sample();
+    console.error("[campaigns] list failed, using built-in data:", err);
+    return builtIn();
   }
 }
 
 /** Returns null when the campaign does not exist (page should 404). */
 export async function getCampaignBySlug(slug: string): Promise<CampaignDetail | null> {
-  const fromSample = () => {
-    const c = sampleCampaigns.find((x) => x.slug === slug);
-    return c ? sampleDetail(c) : null;
+  const fromBuiltIn = () => {
+    const c = builtInCampaigns.find((x) => x.slug === slug);
+    return c ? builtInDetail(c) : null;
   };
-  if (!API_URL) return fromSample();
+  if (!API_URL) return fromBuiltIn();
   try {
     const d = await gql<{ campaign: ApiCampaignDetail | null }>(DETAIL_QUERY, { slug });
     return d.campaign ? toDetail(d.campaign) : null;
   } catch (err) {
-    console.error("[campaigns] detail failed, using sample data:", err);
-    return fromSample();
+    console.error("[campaigns] detail failed, using built-in data:", err);
+    return fromBuiltIn();
   }
 }
 
 export async function getCampaignSlugs(): Promise<string[]> {
-  if (!API_URL) return sampleCampaigns.map((c) => c.slug);
+  if (!API_URL) return builtInCampaigns.map((c) => c.slug);
   try {
     const d = await gql<{ campaigns: { data: { slug: string }[] } }>(SLUGS_QUERY);
     return d.campaigns.data.map((c) => c.slug);
   } catch {
-    return sampleCampaigns.map((c) => c.slug);
+    return builtInCampaigns.map((c) => c.slug);
   }
 }

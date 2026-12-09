@@ -13,10 +13,10 @@ export async function Campaigns() {
       <Container>
         <div className="px-5 sm:px-0">
           <SectionHeading
-            eyebrow="Campaigns"
-            title="Make an Impact"
-            lead="Together, we can create opportunities for the next generation of Ruhuna students."
-            action={<TextLink href="/campaigns">View all campaigns</TextLink>}
+            eyebrow="Make an Impact"
+            title="Our Fundraising Programmes"
+            lead="Through collective contributions from Ruhuna Science alumni across the world, we support meaningful university initiatives and create opportunities for future generations. Choose a programme close to your heart and become part of our journey of giving back."
+            action={<TextLink href="/campaigns">View our programmes</TextLink>}
           />
         </div>
         {/* Swipe rail on phones and tablets (next card peeks), three-column grid on desktop. */}

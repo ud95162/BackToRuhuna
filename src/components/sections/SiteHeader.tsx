@@ -56,10 +56,10 @@ export function SiteHeader() {
           >
             <LogoMark />
             <span>
-              <span className="block text-[17px] font-extrabold leading-5 sm:text-[21px] sm:font-semibold sm:leading-6">
+              <span className="block whitespace-nowrap text-[17px] font-extrabold leading-5 sm:text-[21px] sm:font-semibold sm:leading-6">
                 Back to Ruhuna
               </span>
-              <span className="hidden text-[12px] leading-4 sm:block">
+              <span className="hidden whitespace-nowrap text-[12px] leading-4 sm:block lg:hidden xl:block">
                 Faculty of Science · University of Ruhuna
               </span>
             </span>

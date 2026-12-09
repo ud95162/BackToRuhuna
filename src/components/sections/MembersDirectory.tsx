@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useMemo, useState } from "react";
 import type { Member } from "@/lib/members";
 
@@ -44,18 +45,18 @@ export function MembersDirectory({ members }: { members: Member[] }) {
         />
         <label className="sr-only" htmlFor="member-department">Department</label>
         <select id="member-department" value={department} onChange={(e) => setDepartment(e.target.value)} className={field}>
-          <option value="">All departments</option>
+          <option value="">All Departments</option>
           {departments.map((d) => <option key={d} value={d}>{d}</option>)}
         </select>
         <label className="sr-only" htmlFor="member-batch">Batch</label>
         <select id="member-batch" value={batch} onChange={(e) => setBatch(e.target.value)} className={field}>
-          <option value="">All batches</option>
+          <option value="">All Batches</option>
           {batches.map((b) => <option key={b} value={b}>{b}</option>)}
         </select>
       </form>
 
       <div className="mt-5 flex items-center justify-between gap-4 text-[14px] text-ink-muted" aria-live="polite">
-        <span>{results.length} {results.length === 1 ? "member" : "members"}{filtered ? " found" : ""}</span>
+        <span>Showing {results.length} alumni {results.length === 1 ? "member" : "members"}</span>
         {filtered && (
           <button
             type="button"
@@ -68,25 +69,32 @@ export function MembersDirectory({ members }: { members: Member[] }) {
       </div>
 
       {results.length === 0 ? (
-        <p className="mt-10 text-ink-muted">No members match your search. Try fewer filters.</p>
+        <p className="mt-10 text-ink-muted">
+          {members.length === 0
+            ? "Member profiles will appear here as alumni register and agree to be listed."
+            : "No members match your search. Try fewer filters."}
+        </p>
       ) : (
         <ul className="m-0 mt-4 grid list-none gap-5 p-0 sm:grid-cols-2 lg:grid-cols-3">
           {results.map((m) => (
             <li key={m.id} className="flex gap-4 rounded-lg border border-line bg-white p-5 shadow-card">
-              <span
-                aria-hidden="true"
-                className="flex size-14 shrink-0 items-center justify-center rounded-full bg-maroon-700 text-[18px] font-black text-white"
-              >
-                {initials(m.name)}
-              </span>
+              {m.photo ? (
+                <Image src={m.photo} alt="" width={56} height={56} className="size-14 shrink-0 rounded-full object-cover" />
+              ) : (
+                <span
+                  aria-hidden="true"
+                  className="flex size-14 shrink-0 items-center justify-center rounded-full bg-maroon-700 text-[18px] font-black text-white"
+                >
+                  {initials(m.name)}
+                </span>
+              )}
               <div className="min-w-0">
                 <h3 className="m-0 text-[17px] font-extrabold leading-6">{m.name}</h3>
                 <p className="m-0 text-[13px] font-bold leading-5 text-gold-700">
-                  {m.department} · Class of {m.batch}
+                  Class of {m.batch} · {m.department}
                 </p>
-                <p className="m-0 mt-1.5 text-[14px] leading-[21px] text-ink-muted">
-                  {m.role}{m.organisation ? `, ${m.organisation}` : ""}
-                </p>
+                <p className="m-0 mt-1.5 text-[14px] leading-[21px] text-ink-muted">{m.role}</p>
+                {m.organisation && <p className="m-0 text-[14px] leading-[21px] text-ink-muted">{m.organisation}</p>}
                 <p className="m-0 text-[13px] leading-5 text-ink-subtle">{m.location}</p>
               </div>
             </li>

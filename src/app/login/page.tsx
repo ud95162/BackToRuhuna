@@ -5,18 +5,13 @@ import { LogoMark } from "@/components/ui/LogoMark";
 import { LoginForm } from "@/components/sections/LoginForm";
 import { redirect } from "next/navigation";
 import { getPortalData } from "@/lib/session";
+import { brand } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Members Portal",
   description: "Sign in to the Back to Ruhuna members area.",
   robots: { index: false },
 };
-
-const perks = [
-  "Find and reconnect with your batch",
-  "Keep your profile and contact details up to date",
-  "Follow the campaigns you support",
-];
 
 type Props = { searchParams: Promise<{ next?: string }> };
 
@@ -58,19 +53,15 @@ export default async function LoginPage({ searchParams }: Props) {
             Members Portal
           </p>
           <h1 className="mt-4 mb-0 text-[34px] font-black uppercase leading-[1.05] tracking-[-0.02em] sm:text-[clamp(40px,4.4vw,60px)]">
-            Welcome back.
-            <span className="block text-gold-100/80">Your Ruhuna family is here.</span>
+            Welcome Back.
+            <span className="block text-gold-100/80">Your Ruhuna journey continues here.</span>
           </h1>
-          <ul className="m-0 mt-7 hidden list-none space-y-3 p-0 sm:block">
-            {perks.map((p) => (
-              <li key={p} className="flex items-center gap-3 text-[15px] font-semibold leading-6 sm:text-base">
-                <span aria-hidden="true" className="grid size-6 shrink-0 place-items-center rounded-full border border-gold-500 text-[12px] text-gold-500">
-                  ✓
-                </span>
-                {p}
-              </li>
-            ))}
-          </ul>
+          <p className="m-0 mt-6 text-[15px] font-semibold leading-6 sm:text-[17px] sm:leading-7">
+            Reconnect with fellow graduates, celebrate our shared memories and contribute towards the university that
+            shaped your life.
+          </p>
+          <p className="m-0 mt-6 text-[13px] font-bold uppercase tracking-[0.14em] text-gold-500">{brand.motto}</p>
+          <p className="m-0 mt-1 text-[17px] font-extrabold">{brand.tagline}</p>
         </div>
         <p className="relative m-0 mt-10 hidden text-[13px] text-on-maroon-muted lg:block">
           Faculty of Science · University of Ruhuna
@@ -80,15 +71,15 @@ export default async function LoginPage({ searchParams }: Props) {
       {/* Form panel */}
       <section className="flex items-center justify-center bg-surface-50 px-5 py-12 sm:px-10 lg:py-14">
         <div className="w-full max-w-[420px]">
-          <h2 className="m-0 text-[28px] font-black uppercase leading-tight tracking-[-0.01em] sm:text-[32px]">Good to see you</h2>
-          <p className="m-0 mt-2 mb-8 text-[15px] leading-6 text-ink-muted">Sign in with the email you registered with.</p>
+          <h2 className="m-0 text-[28px] font-black uppercase leading-tight tracking-[-0.01em] sm:text-[32px]">Good to See You Again</h2>
+          <p className="m-0 mt-2 mb-8 text-[15px] leading-6 text-ink-muted">Sign in to your Back to Ruhuna account.</p>
           <LoginForm next={next} />
           <p className="m-0 mt-8 border-t border-line pt-6 text-[14px] text-ink-muted">
-            Not a member yet, or need a hand?{" "}
-            <Link href="/contact" className="font-bold text-maroon-700 underline-offset-4 hover:underline">Contact us</Link>
+            Need Assistance?{" "}
+            <Link href="/contact" className="font-bold text-maroon-700 underline-offset-4 hover:underline">Contact Us</Link>
           </p>
           <Link href="/" className="mt-6 inline-flex min-h-11 items-center text-[12px] font-bold uppercase tracking-[0.14em] text-ink-muted no-underline hover:text-maroon-700">
-            ← Back to the website
+            ← Back to Website
           </Link>
         </div>
       </section>

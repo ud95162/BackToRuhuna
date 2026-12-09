@@ -38,14 +38,14 @@ export function LoginForm({ next = "/portal" }: { next?: string }) {
   return (
     <form onSubmit={onSubmit} noValidate className="space-y-5">
       <div>
-        <label htmlFor="login-email" className={label}>Email</label>
+        <label htmlFor="login-email" className={label}>Email Address</label>
         <input id="login-email" name="email" type="email" required autoComplete="email" placeholder="you@example.com" className={field} />
       </div>
       <div>
         <div className="flex items-baseline justify-between">
           <label htmlFor="login-password" className={label}>Password</label>
           <Link href="/contact" className="text-[13px] font-semibold text-maroon-700 underline-offset-4 hover:underline">
-            Forgot password?
+            Forgot Password?
           </Link>
         </div>
         <div className="relative">
@@ -75,7 +75,7 @@ export function LoginForm({ next = "/portal" }: { next?: string }) {
       </div>
       <label className="flex min-h-11 cursor-pointer items-center gap-3 text-[14px] text-ink-muted">
         <input name="remember" type="checkbox" className="size-[18px] accent-maroon-700" />
-        Keep me signed in
+        Keep Me Signed In
       </label>
       {error && (
         <p role="alert" className="m-0 rounded-md border border-maroon-100 bg-maroon-100/60 px-4 py-3 text-[14px] font-semibold text-maroon-700">
@@ -87,7 +87,7 @@ export function LoginForm({ next = "/portal" }: { next?: string }) {
         disabled={busy}
         className="inline-flex min-h-[52px] w-full cursor-pointer items-center justify-center gap-2 rounded-md border-[1.5px] border-maroon-700 bg-maroon-700 px-6 text-[14px] font-bold uppercase tracking-[0.14em] text-white transition-colors hover:bg-maroon-800 disabled:cursor-wait disabled:opacity-60"
       >
-        {busy ? "Signing in…" : "Sign in"}
+        {busy ? "Signing in…" : "Sign In"}
       </button>
     </form>
   );

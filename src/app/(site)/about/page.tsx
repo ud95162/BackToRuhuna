@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { about } from "@/lib/content";
+import { about, brand } from "@/lib/content";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
@@ -13,7 +13,7 @@ import { JoinUs } from "@/components/sections/JoinUs";
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "Back to Ruhuna is a community of Faculty of Science alumni, academics, students and friends supporting the next generation at the University of Ruhuna.",
+    about.lead,
 };
 
 export default function AboutPage() {
@@ -24,9 +24,15 @@ export default function AboutPage() {
           <SectionHeading
             eyebrow="About Us"
             title="A Community Built on Gratitude"
-            lead="Reconnect. Give Back. Grow Together."
+            lead={
+              <>
+                <b className="block text-maroon-700">{brand.motto}</b>
+                <b className="mb-3 block text-ink">{brand.tagline}</b>
+                {about.lead}
+              </>
+            }
           />
-          <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+          <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-16">
             <Reveal>
               <div className="space-y-5 text-base leading-[26px] text-ink-muted sm:text-[18px] sm:leading-8">
                 {about.intro.map((p) => (
@@ -62,7 +68,7 @@ export default function AboutPage() {
               </div>
             ))}
           </div>
-          <h2 className="mt-14 mb-6 text-[24px] font-black uppercase leading-tight tracking-[-0.01em] sm:text-[30px]">What We Value</h2>
+          <h2 className="mt-14 mb-6 text-[24px] font-black uppercase leading-tight tracking-[-0.01em] sm:text-[30px]">Our Values</h2>
           <ul className="m-0 grid list-none gap-x-8 p-0 sm:grid-cols-2 lg:grid-cols-4">
             {about.values.map((v) => (
               <li key={v.title} className="border-t border-line-strong py-4">

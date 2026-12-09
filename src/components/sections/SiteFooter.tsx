@@ -1,16 +1,11 @@
 import Link from "next/link";
 import { LogoMark } from "@/components/ui/LogoMark";
 import { NewsletterForm } from "./NewsletterForm";
+import { brand, contact, nav } from "@/lib/content";
 
-const explore = [
-  { label: "Home", href: "/" },
-  { label: "About Us", href: "/about" },
-  { label: "Members", href: "/members" },
-  { label: "Campaigns", href: "/campaigns" },
-  { label: "Contact", href: "/contact" },
-];
 const involved = [
-  { label: "Support a Campaign", href: "/campaigns" },
+  { label: "Become a Member", href: "/contact" },
+  { label: "Make a Contribution", href: "/campaigns" },
   { label: "Members Portal", href: "/portal" },
 ];
 
@@ -37,7 +32,12 @@ export function SiteFooter() {
               <LogoMark />
               <span className="text-[18px] font-extrabold sm:text-[21px] sm:font-semibold">Back to Ruhuna</span>
             </Link>
-            <p className="my-3.5 max-w-[360px] sm:my-5">The alumni and community initiative of the Faculty of Science, University of Ruhuna.</p>
+            <p className="mt-3.5 mb-0 font-bold text-gold-500 sm:mt-5">{brand.motto}</p>
+            <p className="m-0 font-bold text-white">{brand.tagline}</p>
+            <p className="my-3.5 max-w-[360px]">
+              An alumni-led initiative of graduates from the Faculty of Science, University of Ruhuna, dedicated to giving
+              back to our university, celebrating shared memories and strengthening lifelong connections.
+            </p>
             <div className="flex gap-2">
               {social.map((s) => (
                 <a
@@ -55,7 +55,7 @@ export function SiteFooter() {
           </div>
           <nav aria-label="Explore">
             <h3 className={headCls}>Explore</h3>
-            {explore.map((l) => (
+            {nav.map((l) => (
               <Link key={l.label} href={l.href} className={linkCls}>
                 {l.label}
               </Link>
@@ -70,17 +70,19 @@ export function SiteFooter() {
             ))}
           </nav>
           <div className="col-span-2 lg:col-span-1">
-            <h3 className={headCls}>Faculty of Science</h3>
-            <p className="m-0">
-              University of Ruhuna
-              <br className="hidden lg:block" /> Wellamadama, Matara
-              <br className="hidden lg:block" /> Sri Lanka
-            </p>
+            <h3 className={headCls}>Contact Us</h3>
+            <a href={`mailto:${contact.email}`} className={linkCls}>
+              {contact.email}
+            </a>
+            <a href={`https://${contact.website}`} className={linkCls}>
+              {contact.website}
+            </a>
+            <p className="m-0 py-1">{contact.address}</p>
           </div>
         </div>
 
         <div className="grid gap-1.5 pt-5 text-[12px] leading-5 sm:flex sm:flex-wrap sm:justify-between sm:gap-4 sm:pt-6 sm:text-[13px]">
-          <span>© {new Date().getFullYear()} Back to Ruhuna, Faculty of Science, University of Ruhuna.</span>
+          <span>© {new Date().getFullYear()} Back to Ruhuna. All rights reserved.</span>
           {/* Hidden until the Privacy and Terms pages exist.
           <span>
             <Link href="/privacy" className="text-on-maroon-muted hover:text-gold-500">
@@ -92,7 +94,7 @@ export function SiteFooter() {
             </Link>
           </span> */}
           <span>
-            Designed and developed by{" "}
+            Designed &amp; developed by{" "}
             <a href="https://codexium.dev" target="_blank" rel="noopener" className="font-bold text-gold-500">
               Codexium
             </a>
