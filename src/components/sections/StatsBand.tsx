@@ -1,12 +1,16 @@
 import { headlineStats } from "@/lib/content";
+import { getMembers } from "@/lib/members";
 import { StatFigure } from "@/components/ui/StatFigure";
 
 /** One row of four on desktop, 2 x 2 on phones. */
-export function StatsBand() {
+export async function StatsBand() {
+  // Counted from the directory, so it stays right as members are added.
+  const members = (await getMembers()).length;
+  const stats = headlineStats.map((s) => (s.label === "Registered Members" ? { ...s, value: members } : s));
   return (
     <section aria-label="Back to Ruhuna in numbers" className="border-b border-line bg-white sm:px-[clamp(16px,4vw,48px)] sm:py-[clamp(48px,6vw,80px)]">
       <div className="mx-auto grid max-w-[1240px] grid-cols-2 lg:grid-cols-4">
-        {headlineStats.map((stat, i) => (
+        {stats.map((stat, i) => (
           <div
             key={stat.label}
             className={`flex flex-col items-center gap-2 px-3 py-7 text-center sm:gap-3 sm:py-4 ${i % 2 ? "border-l border-line" : ""} ${
