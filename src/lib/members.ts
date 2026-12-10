@@ -1,4 +1,5 @@
 import "server-only";
+import { memberNames } from "@/lib/members-list";
 
 /**
  * Members directory data.
@@ -10,14 +11,14 @@ import "server-only";
 export type Member = {
   id: string;
   name: string;
-  batch: number; // graduating year
-  department: string;
-  role: string; // current profession
+  batch?: number; // graduating year
+  department?: string;
+  role?: string; // current profession
   organisation?: string;
-  location: string; // city, country
+  location?: string; // city, country
   photo?: string;
 };
 
 export async function getMembers(): Promise<Member[]> {
-  return [];
+  return memberNames.map((name, i) => ({ id: String(i + 1), name }));
 }

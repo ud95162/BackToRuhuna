@@ -16,8 +16,8 @@ export function MembersDirectory({ members }: { members: Member[] }) {
   const [department, setDepartment] = useState("");
   const [batch, setBatch] = useState("");
 
-  const departments = useMemo(() => [...new Set(members.map((m) => m.department))].sort(), [members]);
-  const batches = useMemo(() => [...new Set(members.map((m) => m.batch))].sort((a, b) => b - a), [members]);
+  const departments = useMemo(() => [...new Set(members.flatMap((m) => m.department ?? []))].sort(), [members]);
+  const batches = useMemo(() => [...new Set(members.flatMap((m) => m.batch ?? []))].sort((a, b) => b - a), [members]);
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -25,7 +25,7 @@ export function MembersDirectory({ members }: { members: Member[] }) {
       (m) =>
         (!department || m.department === department) &&
         (!batch || String(m.batch) === batch) &&
-        (!q || [m.name, m.role, m.organisation ?? "", m.location].some((v) => v.toLowerCase().includes(q))),
+        (!q || [m.name, m.role, m.organisation, m.location].some((v) => v?.toLowerCase().includes(q))),
     );
   }, [members, query, department, batch]);
 
@@ -77,7 +77,7 @@ export function MembersDirectory({ members }: { members: Member[] }) {
       ) : (
         <ul className="m-0 mt-4 grid list-none gap-5 p-0 sm:grid-cols-2 lg:grid-cols-3">
           {results.map((m) => (
-            <li key={m.id} className="flex gap-4 rounded-lg border border-line bg-white p-5 shadow-card">
+            <li key={m.id} className="flex items-center gap-4 rounded-lg border border-line bg-white p-5 shadow-card">
               {m.photo ? (
                 <Image src={m.photo} alt="" width={56} height={56} className="size-14 shrink-0 rounded-full object-cover" />
               ) : (
@@ -90,12 +90,14 @@ export function MembersDirectory({ members }: { members: Member[] }) {
               )}
               <div className="min-w-0">
                 <h3 className="m-0 text-[17px] font-extrabold leading-6">{m.name}</h3>
-                <p className="m-0 text-[13px] font-bold leading-5 text-gold-700">
-                  Class of {m.batch} · {m.department}
-                </p>
-                <p className="m-0 mt-1.5 text-[14px] leading-[21px] text-ink-muted">{m.role}</p>
+                {(m.batch || m.department) && (
+                  <p className="m-0 text-[13px] font-bold leading-5 text-gold-700">
+                    {[m.batch && `Class of ${m.batch}`, m.department].filter(Boolean).join(" · ")}
+                  </p>
+                )}
+                {m.role && <p className="m-0 mt-1.5 text-[14px] leading-[21px] text-ink-muted">{m.role}</p>}
                 {m.organisation && <p className="m-0 text-[14px] leading-[21px] text-ink-muted">{m.organisation}</p>}
-                <p className="m-0 text-[13px] leading-5 text-ink-subtle">{m.location}</p>
+                {m.location && <p className="m-0 text-[13px] leading-5 text-ink-subtle">{m.location}</p>}
               </div>
             </li>
           ))}
