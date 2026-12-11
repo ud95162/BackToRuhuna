@@ -139,23 +139,29 @@ function StartScreen({ onLaunch }: { onLaunch: () => void }) {
         ))}
       </div>
       <div className="flex min-h-full flex-col items-center justify-center px-5 py-10">
-        <LogoMark className="!size-28 shadow-[0_0_60px_12px_rgba(244,201,93,0.28)] sm:!size-36" />
-        <p className="mt-8 mb-0 text-[10px] font-bold uppercase tracking-[0.24em] text-gold-500 sm:text-[13px]">{launch.eyebrow}</p>
-        <h1 className="mt-3 mb-0 text-[clamp(36px,7vw,88px)] font-black uppercase leading-[1.1] tracking-[-0.01em] text-white">
-          {launch.title}
+        <div className="launch-pop rounded-full shadow-[0_0_60px_12px_rgba(244,201,93,0.28)]">
+          <LogoMark className="!size-28 sm:!size-36" />
+        </div>
+        <p className="launch-word mt-8 mb-0 text-[10px] font-bold uppercase tracking-[0.24em] text-gold-500 [animation-delay:0.3s] sm:text-[13px]">{launch.eyebrow}</p>
+        <h1 className="launch-word mt-3 mb-0 [animation-delay:0.6s]">
+          <span className="launch-title text-[clamp(38px,8.4vw,108px)] font-black uppercase leading-[1.1] tracking-[-0.01em]">
+            {launch.title}
+          </span>
         </h1>
-        <p className="mt-3 mb-0 max-w-[320px] text-[12px] font-bold uppercase tracking-[0.2em] text-on-maroon-muted sm:max-w-none sm:text-[16px]">
+        <p className="launch-word mt-3 mb-0 max-w-[320px] text-[12px] font-bold uppercase tracking-[0.2em] text-on-maroon-muted [animation-delay:1.1s] sm:max-w-none sm:text-[16px]">
           {launch.tagline}
         </p>
-        <button
-          ref={button}
-          type="button"
-          onClick={onLaunch}
-          className="mt-10 min-h-14 cursor-pointer rounded-full border-0 bg-linear-to-r from-gold-600 via-gold-100 to-gold-600 px-10 text-[16px] font-black uppercase tracking-[0.2em] text-maroon-900 shadow-[0_0_40px_6px_rgba(244,201,93,0.4)] transition-transform hover:scale-105 sm:px-14 sm:py-5 sm:text-[20px]"
-        >
-          Launch Website
-        </button>
-        <p className="mt-6 mb-0 text-[13px] font-bold tracking-[0.14em] text-white sm:text-[17px]">{launch.date}</p>
+        <div className="launch-pop mt-10 [animation-delay:1.5s]">
+          <button
+            ref={button}
+            type="button"
+            onClick={onLaunch}
+            className="min-h-14 cursor-pointer rounded-full border-0 bg-linear-to-r from-gold-600 via-gold-100 to-gold-600 px-10 text-[16px] font-black uppercase tracking-[0.2em] text-maroon-900 shadow-[0_0_40px_6px_rgba(244,201,93,0.4)] transition-transform hover:scale-105 sm:px-14 sm:py-5 sm:text-[20px]"
+          >
+            Launch Website
+          </button>
+        </div>
+        <p className="launch-word mt-6 mb-0 text-[13px] font-bold tracking-[0.14em] text-white [animation-delay:1.9s] sm:text-[17px]">{launch.date}</p>
       </div>
     </div>
   );
