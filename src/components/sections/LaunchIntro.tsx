@@ -24,31 +24,9 @@ function openedOnHome() {
   return !load || new URL(load.name).pathname === "/";
 }
 
-const RUNS_KEY = `btr-launch-runs-${launch.day}`;
-
-// Runs while the page is still loading, so the home page never flashes first. It marks
-// <html data-launch="on"> when this visit should see the launch (see globals.css).
-const gate = `(function (c) {
-  try {
-    var q = new URLSearchParams(location.search).get("launch");
-    var runs = 0;
-    try {
-      if (q === "reset") localStorage.removeItem(c.key);
-      runs = Number(localStorage.getItem(c.key)) || 0;
-    } catch (e) {}
-    var today = new Intl.DateTimeFormat("en-CA", { timeZone: c.zone, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
-    if (q === "preview" || (today === c.day && runs < c.max)) document.documentElement.dataset.launch = "on";
-  } catch (e) {}
-})(${JSON.stringify({ key: RUNS_KEY, day: launch.day, zone: launch.timeZone, max: launch.maxRuns })})`;
-
-function countRun() {
-  if (new URLSearchParams(location.search).get("launch") === "preview") return;
-  try {
-    localStorage.setItem(RUNS_KEY, String((Number(localStorage.getItem(RUNS_KEY)) || 0) + 1));
-  } catch {
-    // storage blocked: the launch still runs, it just is not counted
-  }
-}
+// Runs while the page is still loading, so the home page never flashes first. Only the
+// presenter's link (?launch=preview) marks <html data-launch="on"> (see globals.css).
+const gate = `if (new URLSearchParams(location.search).get("launch") === "preview") document.documentElement.dataset.launch = "on";`;
 
 function Memories() {
   return (
@@ -197,7 +175,7 @@ export function LaunchIntro() {
   // Hold the page still while the overlay is up.
   useEffect(() => {
     if (!show) return;
-    // Not the day, runs used up, or "Reduce motion" is on: CSS hides the overlay, so let go.
+    // Not the presenter's link, or "Reduce motion" is on: CSS hides the overlay, so let go.
     if (document.documentElement.dataset.launch !== "on" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setShow(false);
       return;
@@ -243,7 +221,6 @@ export function LaunchIntro() {
   }
 
   function start() {
-    countRun();
     begun.current = performance.now();
     play();
     setStarted(true);

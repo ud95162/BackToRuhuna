@@ -220,15 +220,11 @@ export const about = {
  * Launch screen shown over the home page before the content (see
  * components/sections/LaunchIntro.tsx). Memories first, then the celebration.
  *
- * Visitors see it only on `day`, until their browser has launched it `maxRuns`
- * times. Add ?launch=preview to the home page address to run it on any day
- * without using up a run, or ?launch=reset to start the count again.
+ * Visitors never see it. It runs only from the home page address with
+ * ?launch=preview added, which the presenter opens at the launch.
  */
 export const launch = {
-  enabled: true, // false hides it everywhere, preview link included
-  day: "2026-12-12",
-  timeZone: "Asia/Colombo", // `day` runs midnight to midnight, Sri Lanka time
-  maxRuns: 3, // per browser; raise it if a device needs more
+  enabled: true, // false turns the preview link off too
   badge: "Official Website Launch",
   date: "Alumni Gathering · 12 December 2026",
   // Your own music file in /public (one you may use), e.g. "/audio/launch.mp3".
