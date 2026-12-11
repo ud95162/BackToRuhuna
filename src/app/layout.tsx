@@ -4,7 +4,7 @@ import "@fontsource-variable/urbanist/wght-italic.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || (process.env.NODE_ENV === "production" ? "https://www.backtoruhuna.com" : "http://localhost:3000")),
   title: {
     default: "Back to Ruhuna | Faculty of Science, University of Ruhuna",
     template: "%s | Back to Ruhuna",
@@ -26,7 +26,8 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    // suppressHydrationWarning: the launch script marks <html> before React loads.
+    <html lang="en" suppressHydrationWarning>
       <body>{children}</body>
     </html>
   );

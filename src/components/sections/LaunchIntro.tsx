@@ -7,7 +7,7 @@ import { Fireworks, burstTimes } from "@/components/sections/Fireworks";
 import { startLaunchMusic, type Music } from "@/lib/launch-music";
 import { launch } from "@/lib/content";
 
-// The show starts by itself: memories first, then the celebration.
+// The show starts on the "Launch Website" button: memories first, then the celebration.
 const SCENE_MS = 2700; // each memory
 const CELEBRATE_AT = SCENE_MS * launch.memories.length;
 const TOTAL_MS = CELEBRATE_AT + 8800;
@@ -22,6 +22,32 @@ function openedOnHome() {
   // The address the document was first loaded with; in-site navigation does not change it.
   const [load] = performance.getEntriesByType("navigation");
   return !load || new URL(load.name).pathname === "/";
+}
+
+const RUNS_KEY = `btr-launch-runs-${launch.day}`;
+
+// Runs while the page is still loading, so the home page never flashes first. It marks
+// <html data-launch="on"> when this visit should see the launch (see globals.css).
+const gate = `(function (c) {
+  try {
+    var q = new URLSearchParams(location.search).get("launch");
+    var runs = 0;
+    try {
+      if (q === "reset") localStorage.removeItem(c.key);
+      runs = Number(localStorage.getItem(c.key)) || 0;
+    } catch (e) {}
+    var today = new Intl.DateTimeFormat("en-CA", { timeZone: c.zone, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+    if (q === "preview" || (today === c.day && runs < c.max)) document.documentElement.dataset.launch = "on";
+  } catch (e) {}
+})(${JSON.stringify({ key: RUNS_KEY, day: launch.day, zone: launch.timeZone, max: launch.maxRuns })})`;
+
+function countRun() {
+  if (new URLSearchParams(location.search).get("launch") === "preview") return;
+  try {
+    localStorage.setItem(RUNS_KEY, String((Number(localStorage.getItem(RUNS_KEY)) || 0) + 1));
+  } catch {
+    // storage blocked: the launch still runs, it just is not counted
+  }
 }
 
 function Memories() {
@@ -120,120 +146,168 @@ function Celebration() {
   );
 }
 
+/** Waits for the launch to be pressed. The press also lets the browser play the music. */
+function StartScreen({ onLaunch }: { onLaunch: () => void }) {
+  const button = useRef<HTMLButtonElement>(null);
+  // Focused so that Enter or Space launches too.
+  useEffect(() => button.current?.focus(), []);
+
+  return (
+    <div className="absolute inset-0 overflow-y-auto">
+      {/* Fetch the photos now, so none is missing once the show starts. */}
+      <div className="hidden">
+        {launch.memories.map((m) => (
+          <Image key={m.image} src={m.image} alt="" fill sizes="100vw" loading="eager" />
+        ))}
+      </div>
+      <div className="flex min-h-full flex-col items-center justify-center px-5 py-10">
+        <LogoMark className="!size-28 shadow-[0_0_60px_12px_rgba(244,201,93,0.28)] sm:!size-36" />
+        <p className="mt-8 mb-0 text-[10px] font-bold uppercase tracking-[0.24em] text-gold-500 sm:text-[13px]">{launch.eyebrow}</p>
+        <h1 className="mt-3 mb-0 text-[clamp(36px,7vw,88px)] font-black uppercase leading-[1.1] tracking-[-0.01em] text-white">
+          {launch.title}
+        </h1>
+        <p className="mt-3 mb-0 max-w-[320px] text-[12px] font-bold uppercase tracking-[0.2em] text-on-maroon-muted sm:max-w-none sm:text-[16px]">
+          {launch.tagline}
+        </p>
+        <button
+          ref={button}
+          type="button"
+          onClick={onLaunch}
+          className="mt-10 min-h-14 cursor-pointer rounded-full border-0 bg-linear-to-r from-gold-600 via-gold-100 to-gold-600 px-10 text-[16px] font-black uppercase tracking-[0.2em] text-maroon-900 shadow-[0_0_40px_6px_rgba(244,201,93,0.4)] transition-transform hover:scale-105 sm:px-14 sm:py-5 sm:text-[20px]"
+        >
+          Launch Website
+        </button>
+        <p className="mt-6 mb-0 text-[13px] font-bold tracking-[0.14em] text-white sm:text-[17px]">{launch.date}</p>
+      </div>
+    </div>
+  );
+}
+
 const quietButton =
   "min-h-11 cursor-pointer rounded-md border-[1.5px] border-white/40 bg-maroon-900/60 px-5 text-[12px] font-bold uppercase tracking-[0.12em] text-white hover:border-gold-500 hover:text-gold-500";
 
 export function LaunchIntro() {
   const [show, setShow] = useState(() => launch.enabled && !played && openedOnHome());
+  const [started, setStarted] = useState(false);
   const [celebrating, setCelebrating] = useState(false);
   const [sound, setSound] = useState<"blocked" | "on" | "off">("blocked");
-  const overlay = useRef<HTMLDivElement>(null);
+  const begun = useRef(0); // when "Launch Website" was pressed
   const music = useRef<Music | null>(null);
 
+  // Hold the page still while the overlay is up.
   useEffect(() => {
     if (!show) return;
-    // With "Reduce motion" on, the overlay is hidden by CSS, so do not hold the page.
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    // Not the day, runs used up, or "Reduce motion" is on: CSS hides the overlay, so let go.
+    if (document.documentElement.dataset.launch !== "on" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setShow(false);
       return;
     }
     played = true;
     document.body.style.overflow = "hidden";
-
-    // The CSS fade-out started with the first paint, so it tells how far along the show is.
-    const begun = performance.now() - Number(overlay.current?.getAnimations()[0]?.currentTime ?? 0);
-    const elapsed = () => performance.now() - begun;
-    const celebrate = setTimeout(() => setCelebrating(true), Math.max(0, CELEBRATE_AT - elapsed()));
-    const end = setTimeout(() => setShow(false), Math.max(0, TOTAL_MS - elapsed()));
-
-    // Try to play at once; if the browser blocks it, join on the first click or key press.
-    const stopListening = () => {
-      window.removeEventListener("click", join);
-      window.removeEventListener("keydown", join);
-    };
-    const play = () => {
+    return () => {
+      document.body.style.overflow = "";
       music.current?.stop();
-      try {
-        const next = startLaunchMusic({ file: launch.music, celebrateAt: CELEBRATE_AT, total: TOTAL_MS, bursts: burstTimes, offset: elapsed() });
-        music.current = next;
-        void next.allowed.then((ok) => {
-          if (music.current !== next || !ok) return;
-          stopListening();
-          setSound("on");
-        });
-      } catch {
-        music.current = null; // no audio support: the show still runs
-      }
+      music.current = null;
     };
-    function join(e: Event) {
-      // A key press on a button also clicks it; let the click handle that one.
-      if (e.type === "keydown" && e.target instanceof HTMLButtonElement) return;
-      play();
-    }
-    window.addEventListener("click", join);
-    window.addEventListener("keydown", join);
-    play();
+  }, [show]);
 
+  useEffect(() => {
+    if (!show || !started) return;
+    const elapsed = performance.now() - begun.current;
+    const celebrate = setTimeout(() => setCelebrating(true), Math.max(0, CELEBRATE_AT - elapsed));
+    const end = setTimeout(() => setShow(false), Math.max(0, TOTAL_MS - elapsed));
     return () => {
       clearTimeout(celebrate);
       clearTimeout(end);
-      stopListening();
-      music.current?.stop();
-      music.current = null;
-      document.body.style.overflow = "";
     };
-  }, [show]);
+  }, [show, started]);
+
+  // Must be called from a click, or the browser will not let the music play.
+  function play() {
+    music.current?.stop();
+    try {
+      const next = startLaunchMusic({
+        file: launch.music,
+        celebrateAt: CELEBRATE_AT,
+        total: TOTAL_MS,
+        bursts: burstTimes,
+        offset: performance.now() - begun.current,
+      });
+      music.current = next;
+      void next.allowed.then((ok) => {
+        if (music.current === next) setSound(ok ? "on" : "blocked");
+      });
+    } catch {
+      music.current = null; // no audio support: the show still runs
+    }
+  }
+
+  function start() {
+    countRun();
+    begun.current = performance.now();
+    play();
+    setStarted(true);
+  }
 
   if (!show) return null;
 
   return (
-    <div
-      ref={overlay}
-      className="launch on-dark fixed inset-0 z-[60] overflow-hidden text-center text-white"
-      style={{ animationDelay: `${TOTAL_MS - FADE_MS}ms` }}
-    >
-      {celebrating ? (
-        <Celebration />
-      ) : (
-        <>
-          <Memories />
-          {/* Says it is a launch from the first moment. */}
-          <p className="launch-pop absolute inset-x-0 top-7 m-0 mx-auto w-fit rounded-full border border-gold-500 bg-maroon-900/70 px-5 py-2 text-[11px] font-bold uppercase tracking-[0.22em] text-gold-500 sm:top-10 sm:text-[13px]">
-            {launch.badge}
-          </p>
-        </>
-      )}
+    <>
+      <script dangerouslySetInnerHTML={{ __html: gate }} />
+      <div
+        className={`launch on-dark fixed inset-0 z-[60] overflow-hidden text-center text-white ${started ? "launch-running" : ""}`}
+        // The fade-out is timed from the press of the button.
+        style={started ? { animationDelay: `${TOTAL_MS - FADE_MS}ms` } : undefined}
+      >
+        {!started ? (
+          <StartScreen onLaunch={start} />
+        ) : (
+          <>
+            {celebrating ? (
+              <Celebration />
+            ) : (
+              <>
+                <Memories />
+                {/* Says it is a launch from the first moment. */}
+                <p className="launch-pop absolute inset-x-0 top-7 m-0 mx-auto w-fit rounded-full border border-gold-500 bg-maroon-900/70 px-5 py-2 text-[11px] font-bold uppercase tracking-[0.22em] text-gold-500 sm:top-10 sm:text-[13px]">
+                  {launch.badge}
+                </p>
+              </>
+            )}
 
-      <div aria-hidden="true" className="absolute bottom-0 left-0 z-10 h-1 w-full bg-white/10">
-        <div
-          className="launch-bar h-full bg-linear-to-r from-gold-600 to-gold-100"
-          style={{ animationDuration: `${TOTAL_MS - FADE_MS}ms` }}
-        />
-      </div>
+            <div aria-hidden="true" className="absolute bottom-0 left-0 z-10 h-1 w-full bg-white/10">
+              <div
+                className="launch-bar h-full bg-linear-to-r from-gold-600 to-gold-100"
+                style={{ animationDuration: `${TOTAL_MS - FADE_MS}ms` }}
+              />
+            </div>
 
-      <div className="absolute right-4 bottom-4 z-10 flex gap-2">
-        <button
-          type="button"
-          aria-label={sound === "on" ? "Turn music off" : "Turn music on"}
-          onClick={() => {
-            if (sound === "blocked") return; // the window listener starts the music
-            music.current?.setMuted(sound === "on");
-            setSound(sound === "on" ? "off" : "on");
-          }}
-          // Pulses while the browser is holding the music back.
-          className={`${quietButton} grid w-11 place-items-center !px-0 ${sound === "blocked" ? "animate-pulse !border-gold-500 !text-gold-500" : ""}`}
-        >
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M9 18V6l11-2v12" />
-            <circle cx="6" cy="18" r="3" />
-            <circle cx="17" cy="16" r="3" />
-            {sound !== "on" && <path d="M3 3l18 18" />}
-          </svg>
-        </button>
-        <button type="button" onClick={() => setShow(false)} className={quietButton}>
-          Skip
-        </button>
+            <div className="absolute right-4 bottom-4 z-10 flex gap-2">
+              <button
+                type="button"
+                aria-label={sound === "on" ? "Turn music off" : "Turn music on"}
+                onClick={() => {
+                  if (sound === "blocked") return play();
+                  music.current?.setMuted(sound === "on");
+                  setSound(sound === "on" ? "off" : "on");
+                }}
+                // Pulses if the browser is still holding the music back.
+                className={`${quietButton} grid w-11 place-items-center !px-0 ${sound === "blocked" ? "animate-pulse !border-gold-500 !text-gold-500" : ""}`}
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M9 18V6l11-2v12" />
+                  <circle cx="6" cy="18" r="3" />
+                  <circle cx="17" cy="16" r="3" />
+                  {sound !== "on" && <path d="M3 3l18 18" />}
+                </svg>
+              </button>
+              <button type="button" onClick={() => setShow(false)} className={quietButton}>
+                Skip
+              </button>
+            </div>
+          </>
+        )}
       </div>
-    </div>
+    </>
   );
 }

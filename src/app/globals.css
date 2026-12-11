@@ -94,7 +94,13 @@
 /* Launch screen (see components/sections/LaunchIntro.tsx). The overlay also
    hides itself in CSS, so the page is never stuck behind it if JavaScript fails. */
 .launch {
+  display: none; /* until LaunchIntro's script says this visit should see it */
   background: radial-gradient(ellipse at 50% 55%, #5a1020 0%, #2a070f 48%, #0d0205 100%);
+}
+html[data-launch="on"] .launch {
+  display: block;
+}
+.launch-running {
   animation: launch-out 800ms var(--ease-brand) forwards; /* delay set by LaunchIntro */
 }
 .launch-keepsake {
@@ -178,5 +184,5 @@
     scroll-behavior: auto !important;
   }
   .reveal { opacity: 1; transform: none; }
-  .launch { display: none; }
+  .launch { display: none !important; }
 }
