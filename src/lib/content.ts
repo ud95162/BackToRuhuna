@@ -115,8 +115,8 @@ export const campaigns: Campaign[] = [
       "Details of approved projects, funding allocations, progress and outcomes will be published on this platform, ensuring transparency and accountability. Together, we can extend the positive impact of Ruhuna Science beyond the university.",
     ],
     cta: "Contribute to Mansala",
-    image: "/images/fisheries-building.jpg",
-    imageAlt: "Faculty building on the Wellamadama campus",
+    image: "/images/mansala-programme.jpg",
+    imageAlt: "Mansala Programme",
   },
   {
     slug: "research-support-fund",
