@@ -132,8 +132,8 @@ export const campaigns: Campaign[] = [
       "Together, we can invest in the next generation of scientific discoveries.",
     ],
     cta: "Contribute to Research",
-    image: "/images/coast-aerial-wide.jpg",
-    imageAlt: "Aerial view of the campus beside the sea",
+    image: "/images/research-fund.jpeg",
+    imageAlt: "Research Support Fund",
   },
   {
     slug: "scholarship-fund",
@@ -148,8 +148,8 @@ export const campaigns: Campaign[] = [
       "Funding allocations and programme outcomes will be published transparently while respecting the privacy and dignity of scholarship recipients. Together, we can create opportunities that transform lives.",
     ],
     cta: "Contribute to Scholarships",
-    image: "/images/quadrangle-red-roofs.jpg",
-    imageAlt: "Red-roofed buildings around the quadrangle",
+    image: "/images/scorlarship-fund.jpeg",
+    imageAlt: "Scholarship Fund",
   },
 ];
 
